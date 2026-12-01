@@ -16,7 +16,7 @@ var conversations = {
 			"player": "no"
 		}
 	], 
-	"scen1": [
+	"scene1": [
 		{
 			"npc": "Get Ready.",
 			"player": "Ready."

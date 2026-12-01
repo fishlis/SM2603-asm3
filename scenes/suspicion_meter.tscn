@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cch1luag70hsn"]
 
-[ext_resource type="Script" uid="uid://cdfad4xfweu8t" path="res://suscipious_meter.gd" id="1_61xg6"]
+[ext_resource type="Script" uid="uid://cdfad4xfweu8t" path="res://scripts/suscipious_meter.gd" id="1_61xg6"]
+
 
 [node name="SuspicionMeter" type="Control" unique_id=1453909941]
 layout_mode = 3
