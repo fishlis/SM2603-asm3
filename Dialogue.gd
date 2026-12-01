@@ -8,7 +8,7 @@ var conversations = {
 			"player": "Hello."
 		},
 		{
-			"npc": "What are you",
+			"npc": "What are you?",
 			"player": "You"
 		},
 		{
