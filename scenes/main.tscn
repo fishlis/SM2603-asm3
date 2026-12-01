@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfu53qctjoq85"]
+
+[ext_resource type="Script" uid="uid://dva0yvwf1l1a8" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="FontFile" uid="uid://d2w7iderof4u0" path="res://assets/font/NewTegomin-Regular.ttf" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://b6yvkqo37t608" path="res://scenes/player.tscn" id="2_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=198296425]
+script = ExtResource("1_0wfyh")
+
+[node name="NPCLabel" type="Label" parent="." unique_id=1281624600]
+offset_left = 603.0
+offset_top = 269.0
+offset_right = 1055.0
+offset_bottom = 348.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_jyhfs")
+theme_override_font_sizes/font_size = 30
+
+[node name="Player" parent="." unique_id=573997287 instance=ExtResource("2_sugp2")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=843979197]
+offset_right = 1152.0
+offset_bottom = 647.0

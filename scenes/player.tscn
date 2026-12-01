@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b6yvkqo37t608"]
+
+[ext_resource type="Script" uid="uid://c0awu78t405l8" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://btr468bqp7fd5" path="res://icon.svg" id="2_dqkch"]
+[ext_resource type="FontFile" uid="uid://d2w7iderof4u0" path="res://assets/font/NewTegomin-Regular.ttf" id="3_qlg0r"]
+
+[node name="Player" type="Node2D" unique_id=573997287]
+script = ExtResource("1_qhqgy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113081649]
+position = Vector2(300, 376)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("2_dqkch")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=808359040]
+offset_left = 138.0
+offset_top = 276.0
+offset_right = 477.0
+offset_bottom = 320.0
+theme_override_fonts/normal_font = ExtResource("3_qlg0r")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]Type here![/center]"
+fit_content = true
+scroll_active = false

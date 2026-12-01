@@ -1,0 +1,72 @@
+extends Node2D
+
+@export var completed_color: Color = Color("#4682b4")
+@export var current_color: Color = Color("#639765")
+@export var remaining_color: Color = Color("#a65455")
+
+@onready var prompt = $RichTextLabel
+
+var prompt_text := ""
+
+
+func set_prompt(new_prompt: String) -> void:
+	prompt_text = new_prompt
+	set_next_character(0)
+
+
+func get_prompt() -> String:
+	return prompt_text
+
+
+func set_next_character(next_character_index: int):
+
+	var completed_text = get_bbcode_color_tag(completed_color)
+
+	completed_text += prompt_text.substr(0, next_character_index)
+
+	completed_text += get_bbcode_end_color_tag()
+
+
+	var current_text = ""
+
+	if next_character_index < prompt_text.length():
+
+		current_text = get_bbcode_color_tag(current_color)
+
+		current_text += prompt_text.substr(next_character_index, 1)
+
+		current_text += get_bbcode_end_color_tag()
+
+
+	var remaining_text = ""
+
+	if next_character_index + 1 < prompt_text.length():
+
+		remaining_text = get_bbcode_color_tag(remaining_color)
+
+		remaining_text += prompt_text.substr(
+			next_character_index + 1,
+			prompt_text.length()
+		)
+
+		remaining_text += get_bbcode_end_color_tag()
+
+
+	prompt.parse_bbcode(
+		set_center_tags(
+			completed_text +
+			current_text +
+			remaining_text
+		)
+	)
+
+func set_center_tags(text_to_center: String) -> String:
+	return "[center]" + text_to_center + "[/center]"
+
+
+func get_bbcode_color_tag(color: Color) -> String:
+	return "[color=#" + color.to_html(false) + "]"
+
+
+func get_bbcode_end_color_tag() -> String:
+	return "[/color]"
