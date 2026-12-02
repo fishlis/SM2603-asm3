@@ -25,6 +25,22 @@ var conversations = {
 			"npc": "Clothes",
 			"player": "Shirt, Pants, Shoes"
 		},
-	]		
+	],
+	"scene2": [
+		{
+			"npc": "Neighbor: 
+				Hi! You just moved in.
+				How are you setting in?",
+			"player": "The room is quiet."
+		}
+	],
+	"scene3":[
+		{
+			"npc": "Barista: 
+				Larged iced Americano.
+				Anything else?",
+			"player": "sugar cubes only."
+		}
+	]
 
 }

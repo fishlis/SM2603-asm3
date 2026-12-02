@@ -9,15 +9,34 @@ var current_letter_index := 0
 
 var dialogue = preload("res://scripts/Dialogue.gd")
 var dialogue_data = dialogue.new()
-var current_conversation = dialogue_data.conversations["intro"]
+var current_conversation=[]
+var stage_order = [
+	"intro",
+	"scene1",
+	"scene2",
+	"scene3"
+]
+var current_stage_index =0
+var is_game_over = false
 
 func _ready():
-	load_dialogue()
+	suspicion_meter.suspicion_reached_max.connect(_on_suspicion_max)
+	start_stage(0)
 
+func start_stage(index: int) -> void:
+	current_stage_index = index
+	var stage_key = stage_order[current_stage_index]
+	current_conversation = dialogue_data.conversations[stage_key]
+	current_dialogue = 0
+	load_dialogue()
 func _process(delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_game_over:
+		if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
+			get_tree().reload_current_scene()
+		return
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var typed_event = event as InputEventKey
 
@@ -42,6 +61,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			if current_letter_index == prompt.length():
 				advance_dialogue()
 		else:
+			var entry = current_conversation[current_dialogue]
+			var penalty = entry.get("supicion_hit", 10.0)
 			print("incorrectly typed %s instead of %s" % [key_typed, next_character])
 			suspicion_meter.add_suspicion(10.0)
 
@@ -54,7 +75,16 @@ func load_dialogue():
 func advance_dialogue():
 	current_dialogue += 1
 	if current_dialogue >= current_conversation.size():
-		npc_label.text = "The End"
-		player.get_node("RichTextLabel").text = ""
-		return
+		if current_stage_index +1< stage_order.size():
+			start_stage(current_stage_index+1)
+		else:
+			is_game_over = true
+			npc_label.text = "Mission Complete! You blended in!"
+			player.get_node("RichTextLabel").text = "Press R to play again"
+			return
 	load_dialogue()
+	
+func _on_suspicion_max():
+	is_game_over = true
+	npc_label.text = "Exposed! They know you're an alien"
+	player.get_node("RichTextLabel").text = "Press R to retry"
