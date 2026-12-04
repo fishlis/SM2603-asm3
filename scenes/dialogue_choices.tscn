@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dw8x4k2np7q5v"]
+
+[ext_resource type="Script" uid="uid://1eevq3vmy1xm" path="res://scripts/dialogue_choices.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://d2w7iderof4u0" path="res://assets/font/NewTegomin-Regular.ttf" id="2_font"]
+
+[node name="DialogueChoices" type="Node2D" unique_id=108120297]
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=42378528]
+visible = false
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 610.0
+offset_bottom = 330.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.12, 0.82)
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=525382836]
+offset_left = 45.0
+offset_top = 70.0
+offset_right = 595.0
+offset_bottom = 310.0
+theme_override_constants/separation = 16
+
+[node name="Hint" type="Label" parent="." unique_id=1453256623]
+offset_left = 45.0
+offset_top = 14.0
+offset_right = 595.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "Click a reply to start typing."

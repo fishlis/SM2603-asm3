@@ -7,6 +7,7 @@ extends Node2D
 @onready var progress_notification = $HUD/ProgressNotification
 @onready var clothing_scene = $ClothingScene
 @onready var scene2 = $Scene2
+@onready var dialogue_choices = $DialogueChoices
 
 var current_dialogue := 0
 var current_letter_index := 0
@@ -25,11 +26,13 @@ var stage_order = [
 var current_stage_index =0
 var is_game_over = false
 var is_clothing_scene = false
+var is_choice_scene = false
 
 func _ready():
 	suspicion_meter.suspicion_reached_max.connect(_on_suspicion_max)
 	clothing_scene.bad_item_typed.connect(_on_bad_item_typed)
 	clothing_scene.completed.connect(_on_clothing_completed)
+	dialogue_choices.choice_selected.connect(_on_choice_selected)
 	start_stage(0)
 
 func start_stage(index: int) -> void:
@@ -38,6 +41,9 @@ func start_stage(index: int) -> void:
 	clothing_scene.visible = false
 	clothing_scene.hide_selection()
 	scene2.visible = false
+	is_choice_scene = false
+	dialogue_choices.visible = false
+	dialogue_choices.hide_choices()
 	npc.visible = true
 	player.visible = true
 
@@ -98,6 +104,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_handle_clothing_input(key_typed)
 			return
 
+		if is_choice_scene:
+			_handle_choice_input(key_typed)
+			return
+
 		var prompt = player.get_prompt()
 
 		if current_letter_index >= prompt.length():
@@ -126,6 +136,12 @@ func load_dialogue():
 	# prompt. The player then picks items by clicking and typing their names.
 	if entry.has("clothing"):
 		_enter_clothing_scene(entry["clothing"])
+		return
+
+	# A dialogue entry can offer a set of replies to pick from. The player
+	# clicks one of them, then types it out.
+	if entry.has("choices"):
+		_enter_choice_scene(entry["choices"])
 		return
 
 	suspicion_meter.start_countdown(entry["player"].length())
@@ -168,6 +184,49 @@ func on_intro_finished():
 	progress_notification.updateText("Scene 0: Complete!\n\t\tYou have taken down HUMAN TEST SUBJECT A-01.\n\t\tPress [N] to Proceed!")
 
 	can_proceed_to_next_stage = true
+
+#---------
+# Dialogue Choice Scene
+#---------
+
+func _enter_choice_scene(choice_defs: Array) -> void:
+	is_choice_scene = true
+	dialogue_choices.visible = true
+	dialogue_choices.setup(choice_defs)
+	# The prompt is emptied: the player picks a reply before typing.
+	player.set_prompt("")
+	player.get_node("RichTextLabel").text = ""
+	# The player gets the same flat grace period before the meter starts rising.
+	suspicion_meter.start_countdown_with_grace(15.0)
+
+func _on_choice_selected(index: int) -> void:
+	# The reply is now being typed, so start the countdown for its length.
+	var choice: Dictionary = dialogue_choices.get_selected_choice()
+	if choice.is_empty():
+		return
+	suspicion_meter.start_countdown(String(choice["text"]).length())
+
+func _handle_choice_input(key_typed: String) -> void:
+	if dialogue_choices.type_character(key_typed):
+		suspicion_meter.reduce_suspicion(2.0)
+		if dialogue_choices.is_fully_typed():
+			_finish_choice()
+		return
+	print("incorrectly typed %s" % key_typed)
+	suspicion_meter.add_suspicion(10.0)
+
+func _finish_choice() -> void:
+	var choice: Dictionary = dialogue_choices.get_selected_choice()
+	if choice.is_empty():
+		return
+	# The reply raises the suspicion meter by the amount the remarks describe.
+	var penalty: float = float(choice.get("suspicion", 0.0))
+	if penalty > 0.0:
+		print("choice raises suspicion by %s" % penalty)
+		suspicion_meter.add_suspicion(penalty)
+	is_choice_scene = false
+	dialogue_choices.visible = false
+	advance_dialogue()
 
 #---------
 # Clothing Selection Scene

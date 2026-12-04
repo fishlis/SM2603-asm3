@@ -10,22 +10,22 @@ var conversations = {
 		},
 		{
 			"npc": "What are you? Is that a costume?",
-			"player": "...yes"
+			"player": "...yes."
 		},
 		{
 			"npc": "Look, I only moved in yesterday.",
-			"player": "I know"
+			"player": "I know."
 		},
 		{
 			"npc": "Are you at the wrong apartment?",
-			"player": "I was sent here"
+			"player": "I was sent here."
 		},
 		{
 			"npc": "Sent here? By who?",
 			"player": "You are the perfect subject."
 		},
 		{
-			"npc": "You're  not answering my question",
+			"npc": "You're not answering my question.",
 			"player": "This may hurt a little."
 		},
 		{
@@ -50,9 +50,62 @@ var conversations = {
 	"scene2": [
 		{
 			"npc": "Neighbor:
-				Hi! You just moved in.
-				How are you setting in?",
-			"player": "The room is quiet."
+			Oh, you must be the new guy!
+			How are you settling in?",
+			"player": "",
+			"choices": [
+				{
+					"text": "The walls are comforting.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "Pretty well, thanks.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "Your planet suits me.",
+					"suspicion": 10.0
+				}
+			]
+		},
+		{
+			"npc": "Neighbor:
+			Moving is exhausting...
+			Did anyone help you?",
+			"player": "",
+			"choices": [
+				{
+					"text": "Nope, just me this time.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "I prefer no witnesses.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "The human resisted.",
+					"suspicion": 10.0
+				}
+			]
+		},
+		{
+			"npc": "Neighbor:
+			Well, make yourself at home here!",
+			"player": "",
+			"choices": [
+				{
+					"text": "Can't wait to make this my home.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "Thanks, will do!",
+					"suspicion": 0.0
+				},
+				{
+					"text": "Soon.",
+					"suspicion": 10.0
+				}
+			]
 		}
 	],
 	"scene3":[
