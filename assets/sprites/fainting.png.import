@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c245gt7xhxngt"
-path="res://.godot/imported/WhiteBG.png-7939a07107c1ce5571657ef2349f3871.ctex"
+uid="uid://m72ita3nwnd7"
+path="res://.godot/imported/fainting.png-c9c6cf037016b78048bf7b94c6025899.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/WhiteBG.png"
-dest_files=["res://.godot/imported/WhiteBG.png-7939a07107c1ce5571657ef2349f3871.ctex"]
+source_file="res://assets/sprites/fainting.png"
+dest_files=["res://.godot/imported/fainting.png-c9c6cf037016b78048bf7b94c6025899.ctex"]
 
 [params]
 

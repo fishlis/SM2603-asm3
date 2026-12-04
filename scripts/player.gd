@@ -8,7 +8,16 @@ extends Node2D
 
 var prompt_text := ""
 
+func _ready():
+	alien_transform()
 
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	
+	pass
+
+#--------Typing Prompt Handling--------#
 func set_prompt(new_prompt: String) -> void:
 	prompt_text = new_prompt
 	set_next_character(0)
@@ -21,22 +30,16 @@ func get_prompt() -> String:
 func set_next_character(next_character_index: int):
 
 	var completed_text = get_bbcode_color_tag(completed_color)
-
 	completed_text += prompt_text.substr(0, next_character_index)
-
 	completed_text += get_bbcode_end_color_tag()
 
 
 	var current_text = ""
 
 	if next_character_index < prompt_text.length():
-
 		current_text = get_bbcode_color_tag(current_color)
-
 		current_text += prompt_text.substr(next_character_index, 1)
-
 		current_text += get_bbcode_end_color_tag()
-
 
 	var remaining_text = ""
 
@@ -48,9 +51,7 @@ func set_next_character(next_character_index: int):
 			next_character_index + 1,
 			prompt_text.length()
 		)
-
 		remaining_text += get_bbcode_end_color_tag()
-
 
 	prompt.parse_bbcode(
 		set_center_tags(
@@ -67,6 +68,25 @@ func set_center_tags(text_to_center: String) -> String:
 func get_bbcode_color_tag(color: Color) -> String:
 	return "[color=#" + color.to_html(false) + "]"
 
-
 func get_bbcode_end_color_tag() -> String:
 	return "[/color]"
+
+#---------------------------------------------#
+
+#--------Animations--------#
+func alien_idle() -> void: 
+	$AnimatedSprite2D.play("alien")
+	
+	
+func alien_human_idle() -> void: 
+	$AnimatedSprite2D.play("alien_human_idle")
+	
+func alien_human_walk() -> void: 
+	$AnimatedSprite2D.play("alien_human_walk")
+
+func alien_transform() -> void: 
+	$AnimatedSprite2D.play("alien_hypnotize")
+	await $AnimatedSprite2D.animation_finished
+	$AnimatedSprite2D.play("alien_transform")
+	await $AnimatedSprite2D.animation_finished
+	$AnimatedSprite2D.play("alien_human_idle")

@@ -5,8 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://b6yvkqo37t608" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://cch1luag70hsn" path="res://scenes/suspicion_meter.tscn" id="4_jyhfs"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jyhfs"]
+load_path = "res://.godot/imported/WhiteBG.png-7939a07107c1ce5571657ef2349f3871.ctex"
+
 [node name="Main" type="Node2D" unique_id=198296425]
 script = ExtResource("1_0wfyh")
+
+[node name="WhiteBg" type="Sprite2D" parent="." unique_id=981598397]
+visible = false
+position = Vector2(576.9896, 316.5)
+scale = Vector2(0.6088434, 0.60833335)
+texture = SubResource("CompressedTexture2D_jyhfs")
 
 [node name="NPCLabel" type="Label" parent="." unique_id=1281624600]
 offset_left = 603.0
