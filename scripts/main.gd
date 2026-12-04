@@ -4,6 +4,7 @@ extends Node2D
 @onready var player = $Player
 @onready var npc = $NPC
 @onready var suspicion_meter = $HUD/SuspicionMeter
+@onready var progress_notification = $HUD/ProgressNotification
 
 var current_dialogue := 0
 var current_letter_index := 0
@@ -108,11 +109,13 @@ func advance_dialogue():
 func _on_suspicion_max():
 	is_game_over = true
 	suspicion_meter.stop_countdown()
-	npc_label.text = "Exposed! They know you're an alien"
+	progress_notification.updateText("Stage 0: Failed
+	You have failed to absorb the identity of HUMAN TEST SUBJECT A-001.")
 	player.get_node("RichTextLabel").text = "Press R to retry"
 
 #intro_cutscene
 func on_intro_finished():
+	suspicion_meter.stop_countdown()
 	npc_label.text = ""
 	player.set_prompt("")
 	print("Intro Dialogue Finished")
@@ -120,8 +123,11 @@ func on_intro_finished():
 	await get_tree().create_timer(3.0).timeout
 	npc.play_human_faint()
 	
-	#completed intro level
-
+	#sucesfully completed intro level
+	await get_tree().create_timer(3.0).timeout
+	progress_notification.updateText("Stage 0 Complete: 
+		You have absorbed the identity of HUMAN TEST SUBJECT A-01.")
+	
 func start_scene1():
 	if intro_event:
 		intro_event = false
