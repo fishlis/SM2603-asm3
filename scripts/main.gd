@@ -56,6 +56,8 @@ func start_stage(index: int) -> void:
 		"scene2":
 			$Background.visible = true
 			$Background.use_background_scene("ApartmentSc2")
+			# The disguise from scene 1 carries over.
+			player.play_alien_human_idle()
 
 	var stage_key = stage_order[current_stage_index]
 	current_conversation = dialogue_data.conversations[stage_key]
@@ -150,7 +152,8 @@ func on_intro_finished():
 	npc_label.text = ""
 	player.set_prompt("")
 	print("Intro Dialogue Finished")
-	player.play_alien_transform()
+	# The alien stays in its idle form through the rest of the intro.
+	player.play_alien_idle()
 	await get_tree().create_timer(3.0).timeout
 	npc.play_human_faint()
 
@@ -183,4 +186,10 @@ func _on_bad_item_typed(item_name: String) -> void:
 	suspicion_meter.add_suspicion(10.0)
 
 func _on_clothing_completed() -> void:
+	# All the correct items are on. The alien now transforms into its human
+	# disguise, and scene 2 starts once the animation has finished.
+	is_clothing_scene = false
+	suspicion_meter.stop_countdown()
+	clothing_scene.play_transform()
+	await clothing_scene.transform_finished
 	advance_dialogue()

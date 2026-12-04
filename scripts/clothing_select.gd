@@ -16,6 +16,7 @@ extends Node2D
 signal bad_item_typed(item_name: String)
 signal selection_changed(item_name: String)
 signal completed()
+signal transform_finished()
 
 const ITEM_FONT := preload("res://assets/font/NewTegomin-Regular.ttf")
 
@@ -240,6 +241,23 @@ Click on the items to start typing."
 			hint.text = "%s - that gave you away!" % item["name"]
 		return
 	hint.text = "Type: %s" % item["name"]
+
+
+#---------
+# Transformation
+#---------
+
+# Plays the disguise animation on the alien and, once it has finished, settles
+# on the human form. Emits `transform_finished` when the sequence is complete.
+func play_transform() -> void:
+	var alien := get_node_or_null("Alien") as AnimatedSprite2D
+	if alien == null:
+		transform_finished.emit()
+		return
+	alien.play("alien_transform")
+	await alien.animation_finished
+	alien.play("alien_human_idle")
+	transform_finished.emit()
 
 
 #---------
