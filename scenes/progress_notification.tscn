@@ -31,7 +31,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Label" unique_id=1735233116]
-z_index = -1
+show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +39,7 @@ anchor_bottom = 1.0
 offset_left = -35.874977
 offset_top = -20.0
 offset_right = 293.37488
-offset_bottom = 85.85715
+offset_bottom = 121.57143
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.7, 0.7)

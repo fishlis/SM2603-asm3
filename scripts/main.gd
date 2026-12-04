@@ -9,6 +9,7 @@ extends Node2D
 var current_dialogue := 0
 var current_letter_index := 0
 var intro_event = false
+var can_proceed_to_next_stage = false
 
 var dialogue = preload("res://scripts/Dialogue.gd")
 var dialogue_data = dialogue.new()
@@ -53,6 +54,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
 			get_tree().reload_current_scene()
 		return
+	if can_proceed_to_next_stage:	
+		if event.keycode == KEY_N:
+				progress_notification.hide()
+				can_proceed_to_next_stage = false
+				start_stage(current_stage_index + 1)
+		return
+			
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var typed_event = event as InputEventKey
 
@@ -60,6 +68,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if typed_event.unicode == 0:
 			return
+
+
 
 		var key_typed = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
 		var prompt = player.get_prompt()
@@ -109,9 +119,8 @@ func advance_dialogue():
 func _on_suspicion_max():
 	is_game_over = true
 	suspicion_meter.stop_countdown()
-	progress_notification.updateText("Stage 0: Failed :(
-	You have failed to absorb the identity of HUMAN TEST SUBJECT A-001.")
-	player.get_node("RichTextLabel").text = "Press R to retry"
+	progress_notification.updateText("You have been caught!
+	Press [R] to Retry")
 
 #intro_cutscene
 func on_intro_finished():
@@ -126,9 +135,12 @@ func on_intro_finished():
 	#sucesfully completed intro level
 	await get_tree().create_timer(3.0).timeout
 	progress_notification.updateText("Stage 0: Complete!
-		You have absorbed the identity of HUMAN TEST SUBJECT A-01.")
+		You have absorbed the identity of HUMAN TEST SUBJECT A-01.
+		Press [N] to Proceed!")
 	
-func start_scene1():
-	if intro_event:
-		intro_event = false
-		start_stage(current_stage_index + 1)
+	can_proceed_to_next_stage = true
+	
+#func start_scene1():
+	#if intro_event:
+		#intro_event = false
+		#start_stage(current_stage_index + 1)

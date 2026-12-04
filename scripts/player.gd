@@ -1,8 +1,8 @@
 extends Node2D
 
-@export var completed_color: Color = Color("245a29ff")
-@export var current_color: Color = Color("59895bff")
-@export var remaining_color: Color = Color("838383ff")
+@export var completed_color: Color = Color("1c4920ff")
+@export var current_color: Color = Color("9fd970ff")
+@export var remaining_color: Color = Color("aaaaaaff")
 
 @onready var prompt = $RichTextLabel
 
