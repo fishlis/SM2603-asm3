@@ -9,6 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://l20cki11j6pj" path="res://assets/sprites/clothing/tentacle_arms.png" id="7_tentacle"]
 [ext_resource type="Texture2D" uid="uid://bu0imfymlmvei" path="res://assets/sprites/alien_idle.png" id="8_alien"]
 [ext_resource type="FontFile" uid="uid://d2w7iderof4u0" path="res://assets/font/NewTegomin-Regular.ttf" id="9_font"]
+[ext_resource type="FontFile" uid="uid://co118kh0fg1eg" path="res://assets/font/Unkempt-Bold.ttf" id="10_lv108"]
+[ext_resource type="Texture2D" uid="uid://bf82e1mtmcpnc" path="res://assets/UI/Panel1.png" id="10_r02jg"]
+[ext_resource type="Texture2D" uid="uid://c245gt7xhxngt" path="res://assets/WhiteBG.png" id="11_ig65t"]
+[ext_resource type="Texture2D" uid="uid://byejv6m8nkbk3" path="res://assets/background_assets/plant_2.png" id="13_rbtea"]
+[ext_resource type="Texture2D" uid="uid://by6dkcjbo5hrb" path="res://assets/background_assets/OpenDoor.png" id="14_jdgsh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_alien_00"]
 atlas = ExtResource("8_alien")
@@ -187,14 +192,15 @@ animations = [{
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hint"]
-font = ExtResource("9_font")
-font_size = 25
+font = ExtResource("10_lv108")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
 
 [node name="scene1" type="Node2D" unique_id=1209353452]
 script = ExtResource("1_script")
 
 [node name="HumanMask" type="Sprite2D" parent="." unique_id=842265740]
-position = Vector2(162.81104, 285.75)
+position = Vector2(191.81104, 320.75)
 scale = Vector2(0.18628053, 0.18628049)
 texture = ExtResource("2_hmask")
 
@@ -212,12 +218,12 @@ position = Vector2(716.5, 557)
 texture = ExtResource("5_shoes")
 
 [node name="SpaceHelmet" type="Sprite2D" parent="." unique_id=52078060]
-position = Vector2(978, 229)
+position = Vector2(985.7805, 372)
 scale = Vector2(0.17439024, 0.17439024)
 texture = ExtResource("6_helmet")
 
 [node name="TentacleArms" type="Sprite2D" parent="." unique_id=1494956629]
-position = Vector2(1013, 472.00003)
+position = Vector2(1008.2317, 571.5)
 scale = Vector2(0.21036586, 0.21036585)
 texture = ExtResource("7_tentacle")
 
@@ -230,11 +236,12 @@ animation = &"alien"
 autoplay = "alien"
 
 [node name="LabelHumanMask" type="RichTextLabel" parent="." unique_id=596929758]
-offset_left = 55.0
-offset_top = 139.0
-offset_right = 236.18896
-offset_bottom = 183.0
+offset_left = 84.0
+offset_top = 174.0
+offset_right = 265.18896
+offset_bottom = 218.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.60324824, 0.6032482, 0.6032482, 1)
 theme_override_fonts/normal_font = ExtResource("9_font")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -248,6 +255,7 @@ offset_top = 353.0
 offset_right = 227.0
 offset_bottom = 397.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
 theme_override_fonts/normal_font = ExtResource("9_font")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -261,6 +269,7 @@ offset_top = 439.0
 offset_right = 485.5
 offset_bottom = 483.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
 theme_override_fonts/normal_font = ExtResource("9_font")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -274,6 +283,7 @@ offset_top = 492.0
 offset_right = 767.0
 offset_bottom = 536.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
 theme_override_fonts/normal_font = ExtResource("9_font")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -282,11 +292,12 @@ fit_content = true
 scroll_active = false
 
 [node name="LabelTentacleArms" type="RichTextLabel" parent="." unique_id=790991601]
-offset_left = 900.0
-offset_top = 316.0
-offset_right = 1112.0
-offset_bottom = 360.0
+offset_left = 895.2317
+offset_top = 415.49997
+offset_right = 1107.2317
+offset_bottom = 459.49997
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
 theme_override_fonts/normal_font = ExtResource("9_font")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -295,11 +306,12 @@ fit_content = true
 scroll_active = false
 
 [node name="LabelSpaceHelmet" type="RichTextLabel" parent="." unique_id=333768750]
-offset_left = 885.0
-offset_top = 50.0
-offset_right = 1084.0
-offset_bottom = 94.0
+offset_left = 892.7805
+offset_top = 193.0
+offset_right = 1091.7805
+offset_bottom = 237.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.6039216, 0.6039216, 0.6039216, 1)
 theme_override_fonts/normal_font = ExtResource("9_font")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -308,10 +320,56 @@ fit_content = true
 scroll_active = false
 
 [node name="Hint" type="Label" parent="." unique_id=2003082402]
-offset_left = 27.0
-offset_top = 22.0
-offset_right = 563.0
-offset_bottom = 99.0
+offset_left = 282.0
+offset_top = 34.0
+offset_right = 818.0
+offset_bottom = 111.0
 text = "Objective: dress up to disguise as a human.
 Click on the items to start typing."
 label_settings = SubResource("LabelSettings_hint")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=200827161]
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = 16.000002
+offset_right = 1117.1428
+offset_bottom = 195.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("10_r02jg")
+region_rect = Rect2(0, 0, 143, 155)
+patch_margin_left = 19
+patch_margin_top = 20
+patch_margin_right = 18
+patch_margin_bottom = 32
+
+[node name="WhiteBG" type="TextureRect" parent="." unique_id=1452640872]
+z_index = -1
+offset_left = -28.0
+offset_top = -13.0
+offset_right = 1164.8889
+offset_bottom = 658.0
+mouse_filter = 2
+texture = ExtResource("11_ig65t")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Plant2" type="Sprite2D" parent="." unique_id=1335187192]
+position = Vector2(88, 91)
+scale = Vector2(0.48198196, 0.48198193)
+texture = ExtResource("13_rbtea")
+
+[node name="Plant3" type="Sprite2D" parent="." unique_id=1697759025]
+position = Vector2(1042, 102)
+scale = Vector2(0.48198196, 0.48198193)
+texture = ExtResource("13_rbtea")
+
+[node name="OpenDoor" type="Sprite2D" parent="." unique_id=1019950666]
+z_index = -1
+position = Vector2(556, 23)
+scale = Vector2(0.23081896, 0.23081896)
+texture = ExtResource("14_jdgsh")

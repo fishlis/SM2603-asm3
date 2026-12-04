@@ -19,7 +19,7 @@ signal completed()
 
 const ITEM_FONT := preload("res://assets/font/NewTegomin-Regular.ttf")
 
-const WHITE := Color("#ffffff")
+const WHITE := Color("#9a9a9a")
 const GREEN := Color("#639765")
 const RED := Color("#e53935")
 
@@ -230,7 +230,8 @@ func _update_hint() -> void:
 		return
 	var item := get_selected_item()
 	if item.is_empty():
-		hint.text = "Click on the items to start typing."
+		hint.text = "Objective: dress up to disguise as a human.
+Click on the items to start typing."
 		return
 	if item["completed"]:
 		if item["good"]:
