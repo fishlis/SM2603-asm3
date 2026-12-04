@@ -159,7 +159,7 @@ func on_intro_finished():
 
 	#sucesfully completed intro level
 	await get_tree().create_timer(3.0).timeout
-	progress_notification.updateText("Stage 0: Complete!\n\t\tYou have absorbed the identity of HUMAN TEST SUBJECT A-01.\n\t\tPress [N] to Proceed!")
+	progress_notification.updateText("Scene 0: Complete!\n\t\tYou have taken down HUMAN TEST SUBJECT A-01.\n\t\tPress [N] to Proceed!")
 
 	can_proceed_to_next_stage = true
 
