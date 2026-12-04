@@ -1468,19 +1468,24 @@ scale = Vector2(0.59375, 0.59375)
 texture = ExtResource("2_dqkch")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=643531112]
-position = Vector2(313.64063, 451.3129)
-scale = Vector2(0.83583605, 0.83583605)
+position = Vector2(330.64063, 414.84415)
+scale = Vector2(1.0566152, 1.0789611)
 sprite_frames = SubResource("SpriteFrames_r3h1l")
 animation = &"alien_hypnotize"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=808359040]
-offset_left = 138.0
-offset_top = 276.0
-offset_right = 477.0
-offset_bottom = 320.0
+offset_left = 155.0
+offset_top = 186.0
+offset_right = 494.0
+offset_bottom = 230.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_outline_size = 0
+theme_override_constants/outline_size = 20
 theme_override_fonts/normal_font = ExtResource("3_qlg0r")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]Type here![/center]"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

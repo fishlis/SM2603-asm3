@@ -2,10 +2,12 @@ extends Node2D
 
 @onready var npc_label = $NPCLabel
 @onready var player = $Player
-@onready var suspicion_meter = $SuspicionMeter
+@onready var npc = $NPC
+@onready var suspicion_meter = $HUD/SuspicionMeter
 
 var current_dialogue := 0
 var current_letter_index := 0
+var intro_event = false
 
 var dialogue = preload("res://scripts/Dialogue.gd")
 var dialogue_data = dialogue.new()
@@ -25,6 +27,19 @@ func _ready():
 
 func start_stage(index: int) -> void:
 	current_stage_index = index
+	
+	match stage_order[index]:
+		"intro":
+			player.play_alien_idle()
+			npc.play_human_idle()
+			$Background.use_background_scene("ApartmentSc1")
+		"scene1":
+			$Background.use_background_scene("scene1")
+		"scene2":
+			pass
+		"scene3":
+			pass
+
 	var stage_key = stage_order[current_stage_index]
 	current_conversation = dialogue_data.conversations[stage_key]
 	current_dialogue = 0
@@ -75,6 +90,10 @@ func load_dialogue():
 func advance_dialogue():
 	current_dialogue += 1
 	if current_dialogue >= current_conversation.size():
+		if stage_order[current_stage_index] == "intro":
+			on_intro_finished()
+			intro_event = true
+			return
 		if current_stage_index +1< stage_order.size():
 			start_stage(current_stage_index+1)
 		else:
@@ -88,3 +107,19 @@ func _on_suspicion_max():
 	is_game_over = true
 	npc_label.text = "Exposed! They know you're an alien"
 	player.get_node("RichTextLabel").text = "Press R to retry"
+
+#intro_cutscene
+func on_intro_finished():
+	npc_label.text = ""
+	player.set_prompt("")
+	print("Intro Dialogue Finished")
+	player.play_alien_transform()
+	await get_tree().create_timer(3.0).timeout
+	npc.play_human_faint()
+	
+	#completed intro level
+
+func start_scene1():
+	if intro_event:
+		intro_event = false
+		start_stage(current_stage_index + 1)

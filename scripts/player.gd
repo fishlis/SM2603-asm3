@@ -1,15 +1,15 @@
 extends Node2D
 
-@export var completed_color: Color = Color("#4682b4")
-@export var current_color: Color = Color("#639765")
-@export var remaining_color: Color = Color("#a65455")
+@export var completed_color: Color = Color("245a29ff")
+@export var current_color: Color = Color("59895bff")
+@export var remaining_color: Color = Color("838383ff")
 
 @onready var prompt = $RichTextLabel
 
 var prompt_text := ""
 
 func _ready():
-	alien_transform()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -73,18 +73,18 @@ func get_bbcode_end_color_tag() -> String:
 
 #---------------------------------------------#
 
-#--------Animations--------#
-func alien_idle() -> void: 
+#--------Play Animations--------#
+func play_alien_idle() -> void: 
 	$AnimatedSprite2D.play("alien")
 	
 	
-func alien_human_idle() -> void: 
+func play_alien_human_idle() -> void: 
 	$AnimatedSprite2D.play("alien_human_idle")
 	
-func alien_human_walk() -> void: 
+func play_alien_human_walk() -> void: 
 	$AnimatedSprite2D.play("alien_human_walk")
 
-func alien_transform() -> void: 
+func play_alien_transform() -> void: 
 	$AnimatedSprite2D.play("alien_hypnotize")
 	await $AnimatedSprite2D.animation_finished
 	$AnimatedSprite2D.play("alien_transform")

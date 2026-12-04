@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://tp3bkcgtvf6b"]
+
+[ext_resource type="Script" uid="uid://bein3acc7qrnb" path="res://background.gd" id="1_cdpnt"]
+[ext_resource type="Texture2D" uid="uid://c245gt7xhxngt" path="res://assets/WhiteBG.png" id="1_i7s6n"]
+[ext_resource type="Texture2D" uid="uid://d1m3pyxw1nx4f" path="res://assets/White_Floor.png" id="2_xehqc"]
+[ext_resource type="Texture2D" uid="uid://x444yi5q2bhs" path="res://assets/background_assets/lamp.png" id="3_cdpnt"]
+[ext_resource type="Texture2D" uid="uid://01sijwia1xjy" path="res://assets/background_assets/couch.png" id="4_8u6ia"]
+[ext_resource type="Texture2D" uid="uid://dv8hunhqxcnxi" path="res://assets/background_assets/ClosedDoor.png" id="4_bpugw"]
+[ext_resource type="Texture2D" uid="uid://dx6frrwa346bk" path="res://assets/background_assets/light.png" id="5_6i7po"]
+[ext_resource type="Texture2D" uid="uid://byejv6m8nkbk3" path="res://assets/background_assets/plant_2.png" id="6_e8087"]
+[ext_resource type="Texture2D" uid="uid://j6u5r7kcy8oc" path="res://assets/background_assets/shelf_vertical.png" id="8_8u6ia"]
+[ext_resource type="Texture2D" uid="uid://bccvnrwrws0aq" path="res://assets/background_assets/cabinet_small.png" id="9_6i7po"]
+[ext_resource type="Texture2D" uid="uid://by6dkcjbo5hrb" path="res://assets/background_assets/OpenDoor.png" id="10_8u6ia"]
+[ext_resource type="Texture2D" uid="uid://6bm4fn8bnie7" path="res://assets/background_assets/painting.png" id="12_e8087"]
+
+[node name="Background" type="Node2D" unique_id=654367322]
+script = ExtResource("1_cdpnt")
+
+[node name="WhiteBG" type="TextureRect" parent="." unique_id=1407652069]
+offset_left = -17.0
+offset_top = -25.0
+offset_right = 1175.8889
+offset_bottom = 646.0
+texture = ExtResource("1_i7s6n")
+expand_mode = 1
+
+[node name="ApartmentSc1" type="Node2D" parent="." unique_id=1259825743]
+
+[node name="TextureRect" type="TextureRect" parent="ApartmentSc1" unique_id=1287771162]
+offset_top = 227.0
+offset_right = 1149.0
+offset_bottom = 555.0
+texture = ExtResource("2_xehqc")
+expand_mode = 1
+
+[node name="Lamp" type="Sprite2D" parent="ApartmentSc1" unique_id=728937692]
+position = Vector2(987.25, 315.25323)
+scale = Vector2(0.77469057, 0.7746906)
+texture = ExtResource("3_cdpnt")
+
+[node name="Couch" type="Sprite2D" parent="ApartmentSc1" unique_id=328971126]
+position = Vector2(709.41736, 390.81253)
+scale = Vector2(0.6628752, 0.64716065)
+texture = ExtResource("4_8u6ia")
+
+[node name="Light" type="Sprite2D" parent="ApartmentSc1" unique_id=188508006]
+position = Vector2(555, 56.999996)
+scale = Vector2(0.62373734, 0.62373734)
+texture = ExtResource("5_6i7po")
+
+[node name="Plant2" type="Sprite2D" parent="ApartmentSc1" unique_id=1700122835]
+position = Vector2(224.00002, 386)
+scale = Vector2(0.58821326, 0.5882131)
+texture = ExtResource("6_e8087")
+
+[node name="ShelfVertical" type="Sprite2D" parent="ApartmentSc1" unique_id=1861241118]
+position = Vector2(73.64807, 400.60184)
+scale = Vector2(0.6785716, 0.67857146)
+texture = ExtResource("8_8u6ia")
+offset = Vector2(-41.481483, -168.51852)
+
+[node name="ApartmentSc2" type="Node2D" parent="." unique_id=673335303]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="ApartmentSc2" unique_id=1318533263]
+offset_top = 227.0
+offset_right = 1149.0
+offset_bottom = 555.0
+texture = ExtResource("2_xehqc")
+expand_mode = 1
+
+[node name="ClosedDoor" type="Sprite2D" parent="ApartmentSc2" unique_id=658617327]
+position = Vector2(214.68752, 270.35385)
+scale = Vector2(0.2702381, 0.29268873)
+texture = ExtResource("4_bpugw")
+
+[node name="CabinetSmall" type="Sprite2D" parent="ApartmentSc2" unique_id=1307539127]
+position = Vector2(544, 406)
+scale = Vector2(0.8467742, 0.80541867)
+texture = ExtResource("9_6i7po")
+
+[node name="Painting" type="Sprite2D" parent="ApartmentSc2" unique_id=1850380803]
+position = Vector2(543, 180.00003)
+scale = Vector2(0.68918914, 0.68918914)
+texture = ExtResource("12_e8087")
+
+[node name="OpenDoor" type="Sprite2D" parent="ApartmentSc2" unique_id=1705101866]
+visible = false
+position = Vector2(122.37501, 271.3836)
+scale = Vector2(0.29367816, 0.29367822)
+texture = ExtResource("10_8u6ia")
+
+[node name="ShelfVertical" type="Sprite2D" parent="ApartmentSc2" unique_id=415135547]
+position = Vector2(866, 387.00003)
+scale = Vector2(0.6785716, 0.67857146)
+texture = ExtResource("8_8u6ia")
+offset = Vector2(-41.481483, -168.51852)
+
+[node name="Plant2" type="Sprite2D" parent="ApartmentSc2" unique_id=403431002]
+position = Vector2(1034, 380)
+scale = Vector2(0.58821326, 0.5882131)
+texture = ExtResource("6_e8087")

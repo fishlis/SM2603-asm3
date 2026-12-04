@@ -1458,11 +1458,11 @@ animations = [{
 script = ExtResource("1_sptji")
 
 [node name="human_fainting" type="AnimatedSprite2D" parent="." unique_id=2078227283]
-position = Vector2(192, 171)
+position = Vector2(-120, 163)
 sprite_frames = SubResource("SpriteFrames_r3h1l")
 animation = &"fainting"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=449960232]
-position = Vector2(316, 159)
+position = Vector2(4, 151)
 sprite_frames = SubResource("SpriteFrames_soay4")
 animation = &"human"
