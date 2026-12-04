@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dp3gkxsoopjhm" path="res://scenes/npc.tscn" id="4_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cqy42tpm7yte3" path="res://scenes/progress_notification.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://b3cx24256f11c" path="res://scenes/scene_1.tscn" id="8_scene1"]
+[ext_resource type="PackedScene" uid="uid://c5c2nq7wb1x2m" path="res://scenes/scene_2.tscn" id="9_scene2"]
 
 [node name="Main" type="Node2D" unique_id=198296425]
 script = ExtResource("1_0wfyh")
@@ -17,6 +18,9 @@ script = ExtResource("1_0wfyh")
 [node name="ClothingScene" parent="." instance=ExtResource("8_scene1")]
 visible = false
 z_index = 1
+
+[node name="Scene2" parent="." instance=ExtResource("9_scene2")]
+visible = false
 
 [node name="Player" parent="." unique_id=573997287 instance=ExtResource("2_sugp2")]
 

@@ -6,6 +6,7 @@ extends Node2D
 @onready var suspicion_meter = $HUD/SuspicionMeter
 @onready var progress_notification = $HUD/ProgressNotification
 @onready var clothing_scene = $ClothingScene
+@onready var scene2 = $Scene2
 
 var current_dialogue := 0
 var current_letter_index := 0
@@ -36,6 +37,7 @@ func start_stage(index: int) -> void:
 	is_clothing_scene = false
 	clothing_scene.visible = false
 	clothing_scene.hide_selection()
+	scene2.visible = false
 	npc.visible = true
 	player.visible = true
 
@@ -54,8 +56,12 @@ func start_stage(index: int) -> void:
 			player.set_prompt("")
 			player.get_node("RichTextLabel").text = ""
 		"scene2":
-			$Background.visible = true
-			$Background.use_background_scene("ApartmentSc2")
+			# Scene 2 is its own scene file (scenes/scene_2.tscn), so it brings
+			# its own background and its own neighbour.
+			$Background.visible = false
+			scene2.visible = true
+			scene2.get_node("Neighbor").play("neighbor_idle")
+			npc.hide()
 			# The disguise from scene 1 carries over.
 			player.play_alien_human_idle()
 
