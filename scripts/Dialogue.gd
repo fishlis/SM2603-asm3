@@ -32,21 +32,24 @@ var conversations = {
 			"npc": "Ugh my head! What is happening?!",
 			"player": "Good night."
 		}
-	], 
+	],
 	"scene1": [
 		{
-			"npc": "Objective:
-			dress up to disguise as a human.",
-			"player": "Got it."
-		},
-		{
-			"npc": "Clothes",
-			"player": "Shirt, Pants, Shoes"
-		},
+			"npc": "",
+			"player": "",
+			"clothing": [
+				{"name": "Human mask", "good": true, "node": "HumanMask", "label": "LabelHumanMask"},
+				{"name": "Sweater", "good": true, "node": "Shirt", "label": "LabelShirt"},
+				{"name": "Pants", "good": true, "node": "Pants", "label": "LabelPants"},
+				{"name": "Shoes", "good": true, "node": "Shoes", "label": "LabelShoes"},
+				{"name": "Tentacle arms", "good": false, "node": "TentacleArms", "label": "LabelTentacleArms"},
+				{"name": "Space helmet", "good": false, "node": "SpaceHelmet", "label": "LabelSpaceHelmet"},
+			]
+		}
 	],
 	"scene2": [
 		{
-			"npc": "Neighbor: 
+			"npc": "Neighbor:
 				Hi! You just moved in.
 				How are you setting in?",
 			"player": "The room is quiet."
@@ -54,7 +57,7 @@ var conversations = {
 	],
 	"scene3":[
 		{
-			"npc": "Barista: 
+			"npc": "Barista:
 				Larged iced Americano.
 				Anything else?",
 			"player": "sugar cubes only."

@@ -68,6 +68,16 @@ func stop_countdown() -> void:
 	_countdown_accumulator = 0.0
 
 
+# Starts a countdown with an explicit grace period, for scenes that are not
+# driven by character count.
+func start_countdown_with_grace(grace_seconds: float) -> void:
+	_countdown_characters = 0
+	_grace_time = maxf(grace_seconds, 0.0)
+	_countdown_elapsed = 0.0
+	_countdown_accumulator = 0.0
+	_countdown_active = true
+
+
 func get_grace_time() -> float:
 	return _grace_time
 

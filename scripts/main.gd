@@ -5,6 +5,7 @@ extends Node2D
 @onready var npc = $NPC
 @onready var suspicion_meter = $HUD/SuspicionMeter
 @onready var progress_notification = $HUD/ProgressNotification
+@onready var clothing_scene = $ClothingScene
 
 var current_dialogue := 0
 var current_letter_index := 0
@@ -22,45 +23,59 @@ var stage_order = [
 ]
 var current_stage_index =0
 var is_game_over = false
+var is_clothing_scene = false
 
 func _ready():
 	suspicion_meter.suspicion_reached_max.connect(_on_suspicion_max)
+	clothing_scene.bad_item_typed.connect(_on_bad_item_typed)
+	clothing_scene.completed.connect(_on_clothing_completed)
 	start_stage(0)
 
 func start_stage(index: int) -> void:
 	current_stage_index = index
-	
+	is_clothing_scene = false
+	clothing_scene.visible = false
+	clothing_scene.hide_selection()
+	npc.visible = true
+	player.visible = true
+
 	match stage_order[index]:
 		"intro":
+			$Background.visible = true
 			player.play_alien_idle()
 			npc.play_human_idle()
 			$Background.use_background_scene("ApartmentSc1")
 		"scene1":
-			pass
+			# The clothing scene provides its own backdrop and its own alien,
+			# so the apartment and the human are hidden for now.
+			$Background.visible = false
+			npc.hide()
+			player.hide()
+			player.set_prompt("")
+			player.get_node("RichTextLabel").text = ""
 		"scene2":
+			$Background.visible = true
 			$Background.use_background_scene("ApartmentSc2")
-		"scene3":
-			pass
 
 	var stage_key = stage_order[current_stage_index]
 	current_conversation = dialogue_data.conversations[stage_key]
 	current_dialogue = 0
 	load_dialogue()
-func _process(delta: float) -> void:
-	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_game_over:
 		if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
 			get_tree().reload_current_scene()
 		return
-	if can_proceed_to_next_stage:	
-		if event.keycode == KEY_N:
-				progress_notification.hide()
-				can_proceed_to_next_stage = false
-				start_stage(current_stage_index + 1)
+	if can_proceed_to_next_stage:
+		var stage_key_event := event as InputEventKey
+		if stage_key_event != null and stage_key_event.is_pressed() \
+				and not stage_key_event.is_echo() and stage_key_event.keycode == KEY_N:
+			progress_notification.hide()
+			can_proceed_to_next_stage = false
+			start_stage(current_stage_index + 1)
 		return
-			
+
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var typed_event = event as InputEventKey
 
@@ -69,9 +84,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if typed_event.unicode == 0:
 			return
 
-
-
 		var key_typed = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
+
+		if is_clothing_scene:
+			_handle_clothing_input(key_typed)
+			return
+
 		var prompt = player.get_prompt()
 
 		if current_letter_index >= prompt.length():
@@ -87,8 +105,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if current_letter_index == prompt.length():
 				advance_dialogue()
 		else:
-			var entry = current_conversation[current_dialogue]
-			var penalty = entry.get("supicion_hit", 10.0)
 			print("incorrectly typed %s instead of %s" % [key_typed, next_character])
 			suspicion_meter.add_suspicion(10.0)
 
@@ -97,6 +113,13 @@ func load_dialogue():
 	npc_label.text = entry["npc"]
 	player.set_prompt(entry["player"])
 	current_letter_index = 0
+
+	# A dialogue entry can open the clothing selection instead of a typing
+	# prompt. The player then picks items by clicking and typing their names.
+	if entry.has("clothing"):
+		_enter_clothing_scene(entry["clothing"])
+		return
+
 	suspicion_meter.start_countdown(entry["player"].length())
 
 func advance_dialogue():
@@ -115,12 +138,11 @@ func advance_dialogue():
 			player.get_node("RichTextLabel").text = "Press R to play again"
 			return
 	load_dialogue()
-	
+
 func _on_suspicion_max():
 	is_game_over = true
 	suspicion_meter.stop_countdown()
-	progress_notification.updateText("You have been caught!
-	Press [R] to Retry")
+	progress_notification.updateText("You have been caught!\nPress [R] to Retry")
 
 #intro_cutscene
 func on_intro_finished():
@@ -131,16 +153,34 @@ func on_intro_finished():
 	player.play_alien_transform()
 	await get_tree().create_timer(3.0).timeout
 	npc.play_human_faint()
-	
+
 	#sucesfully completed intro level
 	await get_tree().create_timer(3.0).timeout
-	progress_notification.updateText("Stage 0: Complete!
-		You have absorbed the identity of HUMAN TEST SUBJECT A-01.
-		Press [N] to Proceed!")
-	
+	progress_notification.updateText("Stage 0: Complete!\n\t\tYou have absorbed the identity of HUMAN TEST SUBJECT A-01.\n\t\tPress [N] to Proceed!")
+
 	can_proceed_to_next_stage = true
-	
-#func start_scene1():
-	#if intro_event:
-		#intro_event = false
-		#start_stage(current_stage_index + 1)
+
+#---------
+# Clothing Selection Scene
+#---------
+
+func _enter_clothing_scene(item_defs: Array) -> void:
+	is_clothing_scene = true
+	clothing_scene.visible = true
+	clothing_scene.setup(item_defs)
+	# The player gets a flat 15 seconds before the meter starts rising.
+	suspicion_meter.start_countdown_with_grace(15.0)
+
+func _handle_clothing_input(key_typed: String) -> void:
+	if clothing_scene.type_character(key_typed):
+		suspicion_meter.reduce_suspicion(2.0)
+	else:
+		print("incorrectly typed %s" % key_typed)
+		suspicion_meter.add_suspicion(10.0)
+
+func _on_bad_item_typed(item_name: String) -> void:
+	print("bad item typed: %s" % item_name)
+	suspicion_meter.add_suspicion(10.0)
+
+func _on_clothing_completed() -> void:
+	advance_dialogue()

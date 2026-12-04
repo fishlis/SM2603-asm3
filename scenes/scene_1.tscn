@@ -1,0 +1,317 @@
+[gd_scene format=3 uid="uid://b3cx24256f11c"]
+
+[ext_resource type="Script" uid="uid://j0uggkofeyw5" path="res://scripts/clothing_select.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://q1if84ie1oaa" path="res://assets/sprites/clothing/human_mask.png" id="2_hmask"]
+[ext_resource type="Texture2D" uid="uid://cxre1g55d2g7o" path="res://assets/sprites/clothing/Pants.png" id="3_pants"]
+[ext_resource type="Texture2D" uid="uid://b47hi0jtmv3al" path="res://assets/sprites/clothing/shirt.png" id="4_shirt"]
+[ext_resource type="Texture2D" uid="uid://bxiuqb58i06o8" path="res://assets/sprites/clothing/Shoes.png" id="5_shoes"]
+[ext_resource type="Texture2D" uid="uid://dj4atntomkrhn" path="res://assets/sprites/clothing/space_helmet.png" id="6_helmet"]
+[ext_resource type="Texture2D" uid="uid://l20cki11j6pj" path="res://assets/sprites/clothing/tentacle_arms.png" id="7_tentacle"]
+[ext_resource type="Texture2D" uid="uid://bu0imfymlmvei" path="res://assets/sprites/alien_idle.png" id="8_alien"]
+[ext_resource type="FontFile" uid="uid://d2w7iderof4u0" path="res://assets/font/NewTegomin-Regular.ttf" id="9_font"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_00"]
+atlas = ExtResource("8_alien")
+region = Rect2(0, 0, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_01"]
+atlas = ExtResource("8_alien")
+region = Rect2(154, 0, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_02"]
+atlas = ExtResource("8_alien")
+region = Rect2(308, 0, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_03"]
+atlas = ExtResource("8_alien")
+region = Rect2(462, 0, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_04"]
+atlas = ExtResource("8_alien")
+region = Rect2(616, 0, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_05"]
+atlas = ExtResource("8_alien")
+region = Rect2(770, 0, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_06"]
+atlas = ExtResource("8_alien")
+region = Rect2(0, 300, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_07"]
+atlas = ExtResource("8_alien")
+region = Rect2(154, 300, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_08"]
+atlas = ExtResource("8_alien")
+region = Rect2(308, 300, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_09"]
+atlas = ExtResource("8_alien")
+region = Rect2(462, 300, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_10"]
+atlas = ExtResource("8_alien")
+region = Rect2(616, 300, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_11"]
+atlas = ExtResource("8_alien")
+region = Rect2(770, 300, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_12"]
+atlas = ExtResource("8_alien")
+region = Rect2(0, 600, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_13"]
+atlas = ExtResource("8_alien")
+region = Rect2(154, 600, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_14"]
+atlas = ExtResource("8_alien")
+region = Rect2(308, 600, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_15"]
+atlas = ExtResource("8_alien")
+region = Rect2(462, 600, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_16"]
+atlas = ExtResource("8_alien")
+region = Rect2(616, 600, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_17"]
+atlas = ExtResource("8_alien")
+region = Rect2(770, 600, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_18"]
+atlas = ExtResource("8_alien")
+region = Rect2(0, 900, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_19"]
+atlas = ExtResource("8_alien")
+region = Rect2(154, 900, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_20"]
+atlas = ExtResource("8_alien")
+region = Rect2(308, 900, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_21"]
+atlas = ExtResource("8_alien")
+region = Rect2(462, 900, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_22"]
+atlas = ExtResource("8_alien")
+region = Rect2(616, 900, 154, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alien_23"]
+atlas = ExtResource("8_alien")
+region = Rect2(770, 900, 154, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_alien"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_09")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alien_23")
+}],
+"loop": 1,
+"name": &"alien",
+"speed": 12.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font = ExtResource("9_font")
+font_size = 25
+
+[node name="scene1" type="Node2D" unique_id=1209353452]
+script = ExtResource("1_script")
+
+[node name="HumanMask" type="Sprite2D" parent="." unique_id=842265740]
+position = Vector2(162.81104, 285.75)
+scale = Vector2(0.18628053, 0.18628049)
+texture = ExtResource("2_hmask")
+
+[node name="Pants" type="Sprite2D" parent="." unique_id=1129068636]
+position = Vector2(177.25, 474)
+scale = Vector2(0.6818182, 0.6818182)
+texture = ExtResource("3_pants")
+
+[node name="Shirt" type="Sprite2D" parent="." unique_id=173951413]
+position = Vector2(421.5, 550)
+texture = ExtResource("4_shirt")
+
+[node name="Shoes" type="Sprite2D" parent="." unique_id=2045893249]
+position = Vector2(716.5, 557)
+texture = ExtResource("5_shoes")
+
+[node name="SpaceHelmet" type="Sprite2D" parent="." unique_id=52078060]
+position = Vector2(978, 229)
+scale = Vector2(0.17439024, 0.17439024)
+texture = ExtResource("6_helmet")
+
+[node name="TentacleArms" type="Sprite2D" parent="." unique_id=1494956629]
+position = Vector2(1013, 472.00003)
+scale = Vector2(0.21036586, 0.21036585)
+texture = ExtResource("7_tentacle")
+
+[node name="Alien" type="AnimatedSprite2D" parent="." unique_id=38588789]
+z_index = 1
+position = Vector2(576, 300)
+scale = Vector2(0.86, 0.86)
+sprite_frames = SubResource("SpriteFrames_alien")
+animation = &"alien"
+autoplay = "alien"
+
+[node name="LabelHumanMask" type="RichTextLabel" parent="." unique_id=596929758]
+offset_left = 55.0
+offset_top = 139.0
+offset_right = 236.18896
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_font")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Human mask"
+fit_content = true
+scroll_active = false
+
+[node name="LabelPants" type="RichTextLabel" parent="." unique_id=1012652879]
+offset_left = 145.24998
+offset_top = 353.0
+offset_right = 227.0
+offset_bottom = 397.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_font")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Pants"
+fit_content = true
+scroll_active = false
+
+[node name="LabelShirt" type="RichTextLabel" parent="." unique_id=643749258]
+offset_left = 365.0
+offset_top = 439.0
+offset_right = 485.5
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_font")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Sweater"
+fit_content = true
+scroll_active = false
+
+[node name="LabelShoes" type="RichTextLabel" parent="." unique_id=1879448534]
+offset_left = 680.5
+offset_top = 492.0
+offset_right = 767.0
+offset_bottom = 536.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_font")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Shoes"
+fit_content = true
+scroll_active = false
+
+[node name="LabelTentacleArms" type="RichTextLabel" parent="." unique_id=790991601]
+offset_left = 900.0
+offset_top = 316.0
+offset_right = 1112.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_font")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Tentacle arms"
+fit_content = true
+scroll_active = false
+
+[node name="LabelSpaceHelmet" type="RichTextLabel" parent="." unique_id=333768750]
+offset_left = 885.0
+offset_top = 50.0
+offset_right = 1084.0
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_font")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Space helmet"
+fit_content = true
+scroll_active = false
+
+[node name="Hint" type="Label" parent="." unique_id=2003082402]
+offset_left = 27.0
+offset_top = 22.0
+offset_right = 563.0
+offset_bottom = 99.0
+text = "Objective: dress up to disguise as a human.
+Click on the items to start typing."
+label_settings = SubResource("LabelSettings_hint")
