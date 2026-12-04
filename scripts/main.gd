@@ -86,6 +86,7 @@ func load_dialogue():
 	npc_label.text = entry["npc"]
 	player.set_prompt(entry["player"])
 	current_letter_index = 0
+	suspicion_meter.start_countdown(entry["player"].length())
 
 func advance_dialogue():
 	current_dialogue += 1
@@ -98,6 +99,7 @@ func advance_dialogue():
 			start_stage(current_stage_index+1)
 		else:
 			is_game_over = true
+			suspicion_meter.stop_countdown()
 			npc_label.text = "Mission Complete! You blended in!"
 			player.get_node("RichTextLabel").text = "Press R to play again"
 			return
@@ -105,6 +107,7 @@ func advance_dialogue():
 	
 func _on_suspicion_max():
 	is_game_over = true
+	suspicion_meter.stop_countdown()
 	npc_label.text = "Exposed! They know you're an alien"
 	player.get_node("RichTextLabel").text = "Press R to retry"
 

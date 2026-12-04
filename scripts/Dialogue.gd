@@ -4,22 +4,41 @@ extends Node
 var conversations = {
 	"intro": [
 		{
-			"npc": "Hello.",
-			"player": "Hello."
+			"npc": "Whoa! How did you get
+			 into my apartment?",
+			"player": "I just landed."
 		},
 		{
-			"npc": "What are you?",
-			"player": "You"
+			"npc": "Is that a costume?",
+			"player": "..."
 		},
 		{
-			"npc": "Um...Can I help you?",
-			"player": "no"
+			"npc": "Look, I only moved in
+			 yesterday.",
+			"player": "I know."
+		},
+		{
+			"npc": "Are you at the wrong apartment?",
+			"player": "That's why I'm here."
+		},
+		{
+			"npc": "",
+			"player": "You're perfect."
+		},
+		{
+			"npc": "Perfect for what?",
+			"player": "..."
+		},
+		{
+			"npc": "Wait... why are you coming closer?",
+			"player": "For my disguise..."
 		}
 	], 
 	"scene1": [
 		{
-			"npc": "Get Ready.",
-			"player": "Ready."
+			"npc": "Objective:
+			dress up to disguise as a human.",
+			"player": "Got it."
 		},
 		{
 			"npc": "Clothes",
