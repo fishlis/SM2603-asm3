@@ -35,9 +35,9 @@ func start_stage(index: int) -> void:
 			npc.play_human_idle()
 			$Background.use_background_scene("ApartmentSc1")
 		"scene1":
-			$Background.use_background_scene("scene1")
-		"scene2":
 			pass
+		"scene2":
+			$Background.use_background_scene("ApartmentSc2")
 		"scene3":
 			pass
 
@@ -109,7 +109,7 @@ func advance_dialogue():
 func _on_suspicion_max():
 	is_game_over = true
 	suspicion_meter.stop_countdown()
-	progress_notification.updateText("Stage 0: Failed
+	progress_notification.updateText("Stage 0: Failed :(
 	You have failed to absorb the identity of HUMAN TEST SUBJECT A-001.")
 	player.get_node("RichTextLabel").text = "Press R to retry"
 
@@ -125,7 +125,7 @@ func on_intro_finished():
 	
 	#sucesfully completed intro level
 	await get_tree().create_timer(3.0).timeout
-	progress_notification.updateText("Stage 0 Complete: 
+	progress_notification.updateText("Stage 0: Complete!
 		You have absorbed the identity of HUMAN TEST SUBJECT A-01.")
 	
 func start_scene1():
