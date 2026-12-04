@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cch1luag70hsn"]
+[gd_scene format=3 uid="uid://bo7fqcv171v1h"]
 
 [ext_resource type="Script" uid="uid://cdfad4xfweu8t" path="res://scripts/suscipious_meter.gd" id="1_61xg6"]
 [ext_resource type="FontFile" uid="uid://db62af0akcm08" path="res://assets/font/Unkempt-Regular.ttf" id="2_fnlw7"]

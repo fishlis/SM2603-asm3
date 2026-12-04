@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cqy42tpm7yte3"]
+
+[ext_resource type="Script" uid="uid://dpheqfegdrtp8" path="res://scripts/progress_notification.gd" id="1_l45n0"]
+[ext_resource type="FontFile" uid="uid://co118kh0fg1eg" path="res://assets/font/Unkempt-Bold.ttf" id="2_68imp"]
+[ext_resource type="Texture2D" uid="uid://bf82e1mtmcpnc" path="res://assets/UI/Panel1.png" id="2_l45n0"]
+
+[node name="ProgressNotification" type="Control" unique_id=87901716]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l45n0")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1735233116]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -343.0
+offset_top = 46.999985
+offset_right = 643.78564
+offset_bottom = 209.85713
+grow_horizontal = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_l45n0")
+region_rect = Rect2(0, 0, 143, 155)
+patch_margin_left = 19
+patch_margin_top = 20
+patch_margin_right = 18
+patch_margin_bottom = 32
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=990853656]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -455.0
+offset_top = -65.7143
+offset_right = 455.0
+offset_bottom = 51.42856
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_68imp")
+theme_override_font_sizes/font_size = 30
+text = "Notification Template Text"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

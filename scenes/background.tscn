@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tp3bkcgtvf6b"]
 
-[ext_resource type="Script" uid="uid://bein3acc7qrnb" path="res://background.gd" id="1_cdpnt"]
+[ext_resource type="Script" uid="uid://bein3acc7qrnb" path="res://scripts/background.gd" id="1_cdpnt"]
 [ext_resource type="Texture2D" uid="uid://c245gt7xhxngt" path="res://assets/WhiteBG.png" id="1_i7s6n"]
 [ext_resource type="Texture2D" uid="uid://d1m3pyxw1nx4f" path="res://assets/White_Floor.png" id="2_xehqc"]
 [ext_resource type="Texture2D" uid="uid://x444yi5q2bhs" path="res://assets/background_assets/lamp.png" id="3_cdpnt"]
@@ -49,12 +49,12 @@ scale = Vector2(0.62373734, 0.62373734)
 texture = ExtResource("5_6i7po")
 
 [node name="Plant2" type="Sprite2D" parent="ApartmentSc1" unique_id=1700122835]
-position = Vector2(224.00002, 386)
+position = Vector2(240, 387)
 scale = Vector2(0.58821326, 0.5882131)
 texture = ExtResource("6_e8087")
 
 [node name="ShelfVertical" type="Sprite2D" parent="ApartmentSc1" unique_id=1861241118]
-position = Vector2(73.64807, 400.60184)
+position = Vector2(103.64807, 400.6018)
 scale = Vector2(0.6785716, 0.67857146)
 texture = ExtResource("8_8u6ia")
 offset = Vector2(-41.481483, -168.51852)

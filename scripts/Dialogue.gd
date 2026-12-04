@@ -6,32 +6,31 @@ var conversations = {
 		{
 			"npc": "Whoa! How did you get
 			 into my apartment?",
-			"player": "I just landed."
+			"player": "Greetings human."
 		},
 		{
-			"npc": "Is that a costume?",
-			"player": "..."
+			"npc": "What are you? Is that a costume?",
+			"player": "...yes"
 		},
 		{
-			"npc": "Look, I only moved in
-			 yesterday.",
-			"player": "I know."
+			"npc": "Look, I only moved in yesterday.",
+			"player": "I know"
 		},
 		{
 			"npc": "Are you at the wrong apartment?",
-			"player": "That's why I'm here."
+			"player": "I was sent here"
 		},
 		{
-			"npc": "",
-			"player": "You're perfect."
+			"npc": "Sent here? By who?",
+			"player": "You are the perfect subject."
 		},
 		{
-			"npc": "Perfect for what?",
-			"player": "..."
+			"npc": "You're  not answering my question",
+			"player": "This may hurt a little."
 		},
 		{
-			"npc": "Wait... why are you coming closer?",
-			"player": "For my disguise..."
+			"npc": "Ugh my head! What is happening?!",
+			"player": "Good night."
 		}
 	], 
 	"scene1": [
