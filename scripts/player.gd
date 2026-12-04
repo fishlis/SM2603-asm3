@@ -90,3 +90,9 @@ func play_alien_transform() -> void:
 	$AnimatedSprite2D.play("alien_transform")
 	await $AnimatedSprite2D.animation_finished
 	$AnimatedSprite2D.play("alien_human_idle")
+
+# The alien hypnotises the human, then goes back to idling.
+func play_alien_hypnotize() -> void:
+	$AnimatedSprite2D.play("alien_hypnotize")
+	await $AnimatedSprite2D.animation_finished
+	$AnimatedSprite2D.play("alien")

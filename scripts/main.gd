@@ -152,9 +152,9 @@ func on_intro_finished():
 	npc_label.text = ""
 	player.set_prompt("")
 	print("Intro Dialogue Finished")
-	# The alien stays in its idle form through the rest of the intro.
-	player.play_alien_idle()
-	await get_tree().create_timer(3.0).timeout
+	# The alien hypnotises the human, then goes back to idling. The disguise
+	# transformation itself is saved for scene 1.
+	await player.play_alien_hypnotize()
 	npc.play_human_faint()
 
 	#sucesfully completed intro level

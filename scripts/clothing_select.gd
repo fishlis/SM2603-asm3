@@ -247,13 +247,16 @@ Click on the items to start typing."
 # Transformation
 #---------
 
-# Plays the disguise animation on the alien and, once it has finished, settles
-# on the human form. Emits `transform_finished` when the sequence is complete.
+# Plays the disguise sequence on the alien: first it hypnotises, then it
+# transforms, and finally it settles on the human form. Emits
+# `transform_finished` when the whole sequence is complete.
 func play_transform() -> void:
 	var alien := get_node_or_null("Alien") as AnimatedSprite2D
 	if alien == null:
 		transform_finished.emit()
 		return
+	alien.play("alien_hypnotize")
+	await alien.animation_finished
 	alien.play("alien_transform")
 	await alien.animation_finished
 	alien.play("alien_human_idle")
