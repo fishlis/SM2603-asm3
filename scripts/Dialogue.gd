@@ -181,22 +181,22 @@ var conversations = {
 	#---------
 	"neighbor3": [
 		{
-			"npc": "Neighbor:
-				Sorry if I startled you, I knocked on the wrong door.
-				You haven't seen my cat, have you?",
+			"npc": "Neighbor3:
+				We’re playing two truths and a lie.
+				Tell me something about yourself!",
 			"player": "",
 			"choices": [
 				{
-					"text": "Sorry, no cat here.",
-					"suspicion": 0.0
-				},
-				{
-					"text": "What does it look like?",
-					"suspicion": 0.0
-				},
-				{
-					"text": "Cats are not my concern.",
+					"text": "I practised this laugh at home.",
 					"suspicion": 5.0
+				},
+				{
+					"text": "I once slept through a fire alarm.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "This is not my original face.",
+					"suspicion": 10.0
 				}
 			]
 		}
