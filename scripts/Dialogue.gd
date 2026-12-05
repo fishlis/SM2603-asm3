@@ -49,7 +49,7 @@ var conversations = {
 	],
 	"scene2": [
 		{
-			"npc": "Neighbor:
+			"npc": "Neighbor1:
 			Oh, you must be the new guy!
 			How are you settling in?",
 			"player": "",
@@ -69,7 +69,7 @@ var conversations = {
 			]
 		},
 		{
-			"npc": "Neighbor:
+			"npc": "Neighbor1:
 			Moving is exhausting...
 			Did anyone help you?",
 			"player": "",
@@ -89,7 +89,7 @@ var conversations = {
 			]
 		},
 		{
-			"npc": "Neighbor:
+			"npc": "Neighbor1:
 			Well, make yourself at home here!",
 			"player": "",
 			"choices": [
@@ -115,24 +115,64 @@ var conversations = {
 	#---------
 	"neighbor2": [
 		{
-			"npc": "Guy:
-				Hey, new neighbour! I didn't see you earlier.",
+			"npc": "Neighbor2:
+				Hey, new neighbour!
+				Enjoying the party?",
 			"player": "",
 			"choices": [
 				{
-					"text": "Nice to meet you.",
+					"text": "Yes. Nobody suspects anything.",
+					"suspicion": 10.0
+				},
+				{
+					"text": "I think I am enjoying it correctly.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "Yeah! Thanks for having me.",
+					"suspicion": 0.0
+				}
+			]
+		},
+		{
+			"npc": "Neighbor2:
+				The music’s good, right?
+				Do you dance?",
+			"player": "",
+			"choices": [
+				{
+					"text": "Only when nobody is watching.",
 					"suspicion": 0.0
 				},
 				{
-					"text": "I was busy unpacking.",
+					"text": "I know the required movements.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "This body has the wrong joints.",
+					"suspicion": 10.0
+				}
+			]
+		},
+		{
+			"npc": "Neighbor2:
+				Come on, show us a move!",
+			"player": "",
+			"choices": [
+				{
+					"text": "The last witness did not survive.",
+					"suspicion": 10.0
+				},
+				{
+					"text": "Maybe after another drink.",
 					"suspicion": 0.0
 				},
 				{
-					"text": "Who are you?",
+					"text": "My dancing needs more testing.",
 					"suspicion": 5.0
 				}
 			]
-		}
+		},
 	],
 	"scene3":[
 		{
