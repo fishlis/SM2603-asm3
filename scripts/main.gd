@@ -28,6 +28,7 @@ var is_game_over = false
 var is_clothing_scene = false
 var is_choice_scene = false
 var is_neighbor_leaving = false
+var current_conversation_key := ""
 
 func _ready():
 	suspicion_meter.suspicion_reached_max.connect(_on_suspicion_max)
@@ -68,12 +69,13 @@ func start_stage(index: int) -> void:
 			# its own background and its own neighbour.
 			$Background.visible = false
 			scene2.visible = true
-			scene2.reset_neighbor()
+			scene2.reset_characters()
 			npc.hide()
 			# The disguise from scene 1 carries over.
 			player.play_alien_human_idle()
 
 	var stage_key = stage_order[current_stage_index]
+	current_conversation_key = stage_key
 	current_conversation = dialogue_data.conversations[stage_key]
 	current_dialogue = 0
 	load_dialogue()
@@ -155,10 +157,13 @@ func advance_dialogue():
 			on_intro_finished()
 			intro_event = true
 			return
-		# In scene 2 the neighbour says goodbye and walks off to the left
-		# before the scene changes.
-		if stage_order[current_stage_index] == "scene2":
+		# In scene 2 the neighbour says goodbye and walks off to the left.
+		# Then the guy walks in and takes over the conversation.
+		if current_conversation_key == "scene2":
 			_neighbor_walk_away()
+			return
+		if current_conversation_key == "neighbor2":
+			_guy_says_goodbye()
 			return
 		if current_stage_index +1< stage_order.size():
 			start_stage(current_stage_index+1)
@@ -180,10 +185,24 @@ func _neighbor_walk_away() -> void:
 	npc_label.text = ""
 	await scene2.walk_away()
 	is_neighbor_leaving = false
+
+	# The guy walks in from the right and takes the neighbour's place.
+	await scene2.guy_walk_in()
+
+	# The conversation now continues with the guy (see the "neighbor2"
+	# conversation in Dialogue.gd).
+	current_conversation_key = "neighbor2"
+	current_conversation = dialogue_data.conversations["neighbor2"]
+	current_dialogue = 0
+	load_dialogue()
+
+# The guy has said goodbye, so the scene is over.
+func _guy_says_goodbye() -> void:
 	if current_stage_index + 1 < stage_order.size():
 		start_stage(current_stage_index + 1)
 	else:
 		is_game_over = true
+		suspicion_meter.stop_countdown()
 		npc_label.text = "Mission Complete! You blended in!"
 		player.get_node("RichTextLabel").text = "Press R to play again"
 

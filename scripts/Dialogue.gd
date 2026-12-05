@@ -108,6 +108,32 @@ var conversations = {
 			]
 		}
 	],
+	#---------
+	# The second conversation in scene 2. The neighbour has walked off and
+	# the guy has taken her place, so edit this to write the dialogue between
+	# the guy and the player.
+	#---------
+	"neighbor2": [
+		{
+			"npc": "Guy:
+				Hey, new neighbour! I didn't see you earlier.",
+			"player": "",
+			"choices": [
+				{
+					"text": "Nice to meet you.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "I was busy unpacking.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "Who are you?",
+					"suspicion": 5.0
+				}
+			]
+		}
+	],
 	"scene3":[
 		{
 			"npc": "Barista:
