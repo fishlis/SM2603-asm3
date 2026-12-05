@@ -25,11 +25,17 @@ const ROW_BG_SELECTED := Color(0, 0, 0, 0.80)
 @export var item_font_size: int = 30
 @export var box_width: float = 520.0
 @export var box_height: float = 56.0
+# Long replies are shrunk so they always fit on one line inside the box.
+@export var min_font_size: int = 12
+# Space kept free on each side of the text.
+@export var text_padding: float = 16.0
 
 var choices: Array = []
 var selected_index: int = -1
 var typed_index: int = -1
 var _typing: bool = false
+# The font size each reply was shrunk to, so it can be reapplied on re-render.
+var _font_sizes: Array = []
 
 @onready var container: VBoxContainer = $Container
 @onready var hint: Label = $Hint
@@ -64,6 +70,7 @@ func _clear_choices() -> void:
 		container.remove_child(child)
 		child.queue_free()
 	choices = []
+	_font_sizes = []
 
 
 # Clears the choices and resets the typing state, so the scene can be shown
@@ -98,14 +105,21 @@ func _make_choice_row(index: int) -> Button:
 	var label := RichTextLabel.new()
 	label.name = "Label"
 	label.bbcode_enabled = true
-	label.fit_content = true
+	# fit_content would let a long reply stretch the button past the box, so
+	# the text is drawn inside the button's own rect instead.
+	label.fit_content = false
 	label.scroll_active = false
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_override("normal_font", ITEM_FONT)
-	label.add_theme_font_size_override("normal_font_size", item_font_size)
 	label.add_theme_color_override("default_color", WHITE)
-	label.add_theme_constant_override("outline_size", 12)
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	# Long replies are shrunk to fit the box on one line.
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var fitted_size: int = _fit_font_size(String(choices[index]["text"]))
+	_font_sizes.append(fitted_size)
+	label.add_theme_font_size_override("normal_font_size", fitted_size)
+	# The outline is scaled down with the text so it stays proportional.
+	label.add_theme_constant_override("outline_size", maxi(4, int(round(fitted_size * 0.4))))
 	label.text = choices[index]["text"]
 	# Stretch the label over the whole button.
 	label.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -114,6 +128,24 @@ func _make_choice_row(index: int) -> Button:
 	button.add_child(label)
 
 	return button
+
+
+# Finds the largest font size (up to `item_font_size`) at which the text still
+# fits on one line inside the box.
+func _fit_font_size(text: String) -> int:
+	var available: float = box_width - text_padding * 2.0
+	if available <= 0.0:
+		return item_font_size
+
+	var size: int = item_font_size
+	while size > min_font_size:
+		var width: float = ITEM_FONT.get_string_size(
+			text, HORIZONTAL_ALIGNMENT_LEFT, -1, size
+		).x
+		if width <= available:
+			break
+		size -= 1
+	return maxi(size, min_font_size)
 
 
 #---------
