@@ -32,6 +32,8 @@ var is_clothing_scene = false
 var is_choice_scene = false
 var is_neighbor_leaving = false
 var is_guy_leaving = false
+var is_walking_transition = false
+var _player_home_x: float = 0.0
 var is_neighbor3_leaving = false
 var current_conversation_key := ""
 
@@ -42,6 +44,7 @@ func _ready():
 	dialogue_choices.choice_selected.connect(_on_choice_selected)
 	scene3.add_suspicion_requested.connect(func(amount:float): suspicion_meter.add_suspicion(amount))
 	scene3.reflex_instruction_updated.connect(_on_scene_3_reflex_instruction_updated)
+	_player_home_x = player.position.x
 	start_stage(0)
 
 func start_stage(index: int) -> void:
@@ -92,14 +95,22 @@ func start_stage(index: int) -> void:
 			npc.hide()
 			npc_label.visible = false
 			player.visible = true
-			player.play_alien_human_idle()
+			player.position.x = -180
 			scene3.visible = true
 			scene3.setup_phone("Mom")
+			await _move_player_to(_player_home_x, false)
+			
 
 	var stage_key = stage_order[current_stage_index]
 	current_conversation_key = stage_key
 	current_conversation = dialogue_data.conversations[stage_key]
 	current_dialogue = 0
+	
+	if stage_key == "scene3":
+		scene3.end_call("")
+		await _move_player_to(_player_home_x, false)
+		await get_tree().create_timer(1.5).timeout
+		scene3.start_ringing()
 	load_dialogue()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -259,7 +270,7 @@ func _guy_says_goodbye() -> void:
 # The second neighbour has said goodbye, so she walks off to the left and
 # leaves the scene. The stage change happens once she is gone.
 func _neighbor3_says_goodbye() -> void:
-	if is_neighbor3_leaving:
+	if is_neighbor3_leaving or is_walking_transition:
 		return
 	is_neighbor3_leaving = true
 	suspicion_meter.stop_countdown()
@@ -267,9 +278,35 @@ func _neighbor3_says_goodbye() -> void:
 	await scene2.neighbor3_walk_away()
 	is_neighbor3_leaving = false
 
+	if current_stage_index +1 < stage_order.size() and stage_order[current_stage_index + 1] == "scene3":
+		await _move_player_to(180.0, true)
 	_end_scene2()
+	
+# The player leave
+func _move_player_to(target_x: float, hide_at_end: bool, walk_speed: float = 230.0) -> void:
+	if player == null or is_walking_transition:
+		return
+	is_walking_transition = true
+	player.show()
 
+	if player.has_method("play_alien_human_walk"):
+		player.play_alien_human_walk()
+	elif player.has_method("play_walk"):
+		player.play_walk()
 
+	var distance: float = absf(player.position.x - target_x)
+	var duration: float = maxf(distance / walk_speed, 0.1)
+	var tween := create_tween()
+	tween.tween_property(player, "position:x", target_x, duration)
+	await tween.finished
+
+	player.position.x = target_x
+	if hide_at_end:
+		player.hide()
+	else:
+		player.play_alien_human_idle()
+	is_walking_transition = false
+	
 # The last conversation in scene 2 is over, so the scene ends.
 func _end_scene2() -> void:
 	if current_stage_index + 1 < stage_order.size():
