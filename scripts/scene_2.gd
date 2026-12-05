@@ -139,6 +139,16 @@ func neighbor3_walk_in() -> void:
 	neighbor3_arrived.emit()
 
 
+# Plays the walk animation and moves the second neighbour to the left until
+# she has left the scene.
+func neighbor3_walk_away() -> void:
+	if neighbor3 == null:
+		return
+
+	await _walk_off_left(neighbor3, "neighbor_walk")
+	neighbor3.visible = false
+
+
 # Puts the second neighbour back off-screen, ready for the scene again.
 func reset_neighbor3() -> void:
 	if neighbor3 == null:

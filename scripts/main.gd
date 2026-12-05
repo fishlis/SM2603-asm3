@@ -29,6 +29,7 @@ var is_clothing_scene = false
 var is_choice_scene = false
 var is_neighbor_leaving = false
 var is_guy_leaving = false
+var is_neighbor3_leaving = false
 var current_conversation_key := ""
 
 func _ready():
@@ -46,6 +47,7 @@ func start_stage(index: int) -> void:
 	scene2.visible = false
 	is_neighbor_leaving = false
 	is_guy_leaving = false
+	is_neighbor3_leaving = false
 	is_choice_scene = false
 	dialogue_choices.visible = false
 	dialogue_choices.hide_choices()
@@ -168,7 +170,7 @@ func advance_dialogue():
 			_guy_says_goodbye()
 			return
 		if current_conversation_key == "neighbor3":
-			_end_scene2()
+			_neighbor3_says_goodbye()
 			return
 		if current_stage_index +1< stage_order.size():
 			start_stage(current_stage_index+1)
@@ -221,6 +223,20 @@ func _guy_says_goodbye() -> void:
 	current_conversation = dialogue_data.conversations["neighbor3"]
 	current_dialogue = 0
 	load_dialogue()
+
+# The second neighbour has said goodbye, so she walks off to the left and
+# leaves the scene. The stage change happens once she is gone.
+func _neighbor3_says_goodbye() -> void:
+	if is_neighbor3_leaving:
+		return
+	is_neighbor3_leaving = true
+	suspicion_meter.stop_countdown()
+	npc_label.text = ""
+	await scene2.neighbor3_walk_away()
+	is_neighbor3_leaving = false
+
+	_end_scene2()
+
 
 # The last conversation in scene 2 is over, so the scene ends.
 func _end_scene2() -> void:
