@@ -232,7 +232,7 @@ func _update_hint() -> void:
 	var item := get_selected_item()
 	if item.is_empty():
 		hint.text = "Scene 1: dress up to disguise as a human.
-Click on the items to start typing."
+		Click on the items to start typing."
 		return
 	if item["completed"]:
 		if item["good"]:
