@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://tp3bkcgtvf6b" path="res://scenes/background.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bo7fqcv171v1h" path="res://scenes/suspicion_meter.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dp3gkxsoopjhm" path="res://scenes/npc.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://co1yajotn8pqn" path="res://scene_3.tscn" id="5_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://cqy42tpm7yte3" path="res://scenes/progress_notification.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://b3cx24256f11c" path="res://scenes/scene_1.tscn" id="8_scene1"]
 [ext_resource type="PackedScene" uid="uid://c5c2nq7wb1x2m" path="res://scenes/scene_2.tscn" id="9_scene2"]
@@ -21,6 +22,9 @@ visible = false
 z_index = 1
 
 [node name="Scene2" parent="." unique_id=1513921868 instance=ExtResource("9_scene2")]
+visible = false
+
+[node name="Scene3" parent="." unique_id=2077650141 instance=ExtResource("5_ya4ey")]
 visible = false
 
 [node name="DialogueChoices" parent="." unique_id=582246660 instance=ExtResource("10_choices")]
@@ -58,3 +62,9 @@ offset_right = 12.0
 offset_bottom = 592.0
 
 [node name="ProgressNotification" parent="HUD" unique_id=87901716 instance=ExtResource("7_o6xl0")]
+
+[connection signal="add_suspicion_requested" from="Scene3" to="." method="_on_scene_3_add_suspicion_requested"]
+[connection signal="game_over_reached" from="Scene3" to="." method="_on_scene_3_game_over_reached"]
+[connection signal="reflex_char_typed" from="Scene3" to="." method="_on_scene_3_reflex_char_typed"]
+[connection signal="reflex_failed" from="Scene3" to="." method="_on_scene_3_reflex_failed"]
+[connection signal="reflex_succeeded" from="Scene3" to="." method="_on_scene_3_reflex_succeeded"]

@@ -222,11 +222,106 @@ var conversations = {
 	],
 	"scene3":[
 		{
-			"npc": "Barista:
-				Larged iced Americano.
-				Anything else?",
-			"player": "sugar cubes only."
+				"npc": "[Phone Ringing... Caller ID: Mom]\nThe phone on the table is vibrating.",
+				"player": "Hello, Mom?"
+		},
+		{
+			"npc": "Mom (On Phone):\n Sweetie! Did you finally finish\n unpacking at the new apartment?",
+			"player":"",
+			"choices": [
+				{
+				"text": "Yes, the previous occupant is stored away.",
+				"suspicion": 10.0
+				},
+				{
+					"text": "Almost done, just sorting out boxes.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "I am inspecting the dwelling now.",
+					"suspicion": 5.0
+				}
+			]
+		},
+		{
+			"npc": "Mom (On Phone): \n You sound a little different today.\n Are you feeling okay?",
+			"player":"",
+			"choices":[
+				{
+					"text": "My vocal cords are still calibrating.",
+					"suspicion": 10.0
+				},
+				{
+					"text": "Just a bit tired from moving!",
+					"suspicion": 0.0
+				},
+				{
+					"text": "This human body is functioning well.",
+					"suspicion": 10.0
+				}
+			]
+		},
+		{
+			"npc": "Mom (On Phone):\nRemember what you promised me\n before you moved out?",
+			"player":"",
+			"choices":[
+				{
+					"text": "To consume nutrients and rest properly.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "To eat well and call you every week!",
+					"suspicion": 0.0
+				},
+				{
+					"text": "To spare your species from invasion.",
+					"suspicion": 10.0
+				}
+			]
+		},
+		{
+			"npc": "Mom (On Phone):\n Good! Take care of yourself.\n Love you, talk soon!",
+			"player": "",
+			"is_goodbye_choice": true,
+			"choices":[
+				{
+					"text": "Love you too, Mom. Bye!",
+					"suspicion": 5.0,
+					"is_secret_code": false
+				},
+				{
+					"text": "Goodbye, birth giver.",
+					"suspicion": 10.0,
+					"is_secret_code": false
+				},
+				{
+					"text": "Don't let the bedbugs bite, Captain.",
+					"suspicion": 0.0,
+					"is_secret_code": true
+				}
+			]
 		}
 	]
 
+}
+var scene3_endings = {
+	"reflex": {
+		"prompt": "Sorry bad signal bye!",
+		"duration": 8.5
+	},
+	"reflex_success": {
+		"phone_text": "Hmm...that goodbye still felt\n kinda weird. I'll look into this later...",
+		"reaction_text": "Lingering doubt...",
+		"ending_text": "ENDING: UNFINISHED DOUBT\n you slipped past for now, but Mom's lingering doubt remains.\nImitation can mimic words never genuine care.\n Press [R] to Try Again."
+	},
+	"reflex_fail":{
+		"phone_text": "That is NOT how you talk to me\nYou don't know what family means...",
+		"reaction_text": "Caught!",
+		"ending_text": "ENDING: CAUGHT IN THE ACT\nWords fail when panic takes over.\nReal connection cannot be faked in a hurry.\n Press [R] to Try Again."
+	},
+	"secret_code":{
+		"phone_text": "Haha, alright Captain.\nSleep tight!",
+		"reaction_text": "Secret code matched!",
+		"ending_text":"ENDING: THE UNCOPYABLE BOND\nYou copied his face and voice, yet only a childhood code proved who he was. \nSome human bonds can never be replaced. \nPress [R] to Play Again."
+	}
 }

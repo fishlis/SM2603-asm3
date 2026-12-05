@@ -7,7 +7,9 @@ extends Node2D
 @onready var progress_notification = $HUD/ProgressNotification
 @onready var clothing_scene = $ClothingScene
 @onready var scene2 = $Scene2
+@onready var scene3 = $Scene3
 @onready var dialogue_choices = $DialogueChoices
+
 
 var current_dialogue := 0
 var current_letter_index := 0
@@ -37,6 +39,7 @@ func _ready():
 	clothing_scene.bad_item_typed.connect(_on_bad_item_typed)
 	clothing_scene.completed.connect(_on_clothing_completed)
 	dialogue_choices.choice_selected.connect(_on_choice_selected)
+	scene3.add_suspicion_requested.connect(func(amount:float): suspicion_meter.add_suspicion(amount))
 	start_stage(0)
 
 func start_stage(index: int) -> void:
@@ -53,6 +56,10 @@ func start_stage(index: int) -> void:
 	dialogue_choices.hide_choices()
 	npc.visible = true
 	player.visible = true
+	
+	scene3.visible = false
+	scene3.cancel_reflex()
+	npc_label.visible = true
 
 	match stage_order[index]:
 		"intro":
@@ -77,6 +84,15 @@ func start_stage(index: int) -> void:
 			npc.hide()
 			# The disguise from scene 1 carries over.
 			player.play_alien_human_idle()
+		"scene3":
+			$Background.visible = true
+			$Background.use_background_scene("ApartmentSc2")
+			npc.hide()
+			npc_label.visible = false
+			player.visible = true
+			player.play_alien_human_idle()
+			scene3.visible = true
+			scene3.setup_phone("Mom")
 
 	var stage_key = stage_order[current_stage_index]
 	current_conversation_key = stage_key
@@ -108,6 +124,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		var key_typed = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
 
+		if scene3.is_reflex_active():
+			scene3.handle_reflex_key(key_typed)
+			return
+			
 		if is_clothing_scene:
 			_handle_clothing_input(key_typed)
 			return
@@ -136,7 +156,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func load_dialogue():
 	var entry = current_conversation[current_dialogue]
-	npc_label.text = entry["npc"]
+	if current_conversation_key =="scene3":
+		scene3.set_phone_dialogue(entry["npc"])
+		npc_label.text = ""
+	else:
+		npc_label.text = entry["npc"]
 	player.set_prompt(entry["player"])
 	current_letter_index = 0
 
@@ -155,6 +179,9 @@ func load_dialogue():
 	suspicion_meter.start_countdown(entry["player"].length())
 
 func advance_dialogue():
+	
+	if current_conversation_key == "scene3" and current_dialogue ==0:
+		scene3.answer_call()
 	current_dialogue += 1
 	if current_dialogue >= current_conversation.size():
 		if stage_order[current_stage_index] == "intro":
@@ -172,6 +199,8 @@ func advance_dialogue():
 		if current_conversation_key == "neighbor3":
 			_neighbor3_says_goodbye()
 			return
+		if current_conversation_key == "scene3":
+			scene3.end_call()
 		if current_stage_index +1< stage_order.size():
 			start_stage(current_stage_index+1)
 		else:
@@ -251,7 +280,9 @@ func _end_scene2() -> void:
 func _on_suspicion_max():
 	is_game_over = true
 	suspicion_meter.stop_countdown()
+	player.set_prompt("")
 	progress_notification.updateText("You have been caught!\nPress [R] to Retry")
+	progress_notification.show()
 
 #intro_cutscene
 func on_intro_finished():
@@ -311,7 +342,20 @@ func _finish_choice() -> void:
 		suspicion_meter.add_suspicion(penalty)
 	is_choice_scene = false
 	dialogue_choices.visible = false
+	
+	var entry = current_conversation[current_dialogue]
+	if current_conversation_key == "scene3" and entry.get("is_goodbye_choice", false):
+		suspicion_meter.stop_countdown()
+		if choice.get("is_secret_code", false):
+			scene3.trigger_secret_code_ending()
+		else:
+			scene3.start_reflex_challenge()
+		return
+		
+	if current_conversation_key == "scene3":
+		scene3.show_caller_reaction(penalty)
 	advance_dialogue()
+
 
 #---------
 # Clothing Selection Scene
@@ -343,3 +387,39 @@ func _on_clothing_completed() -> void:
 	clothing_scene.play_transform()
 	await clothing_scene.transform_finished
 	advance_dialogue()
+
+
+
+func _on_scene_3_add_suspicion_requested(amount: float) -> void:
+	suspicion_meter.add_suspicion(amount)
+
+
+func _on_scene_3_game_over_reached(ending_message: String) -> void:
+	is_game_over = true
+	suspicion_meter.stop_countdown()
+	player.set_prompt("")
+	progress_notification.updateText(ending_message)
+	progress_notification.show()
+
+
+
+
+func _on_scene_3_reflex_failed() -> void:
+	pass # Replace with function body.
+	
+
+
+
+func _on_scene_3_reflex_succeeded() -> void:
+	pass # Replace with function body.
+
+
+func _on_scene_3_reflex_char_typed(new_index: int) -> void:
+	if new_index == 0:
+		var prompt = String(dialogue_data.scene3_endings["reflex"]["prompt"])
+		current_letter_index = 0
+		player.set_prompt(prompt)
+		player.set_next_character(0)
+	else:
+		current_letter_index = new_index
+		player.set_next_character(new_index)
