@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b3cx24256f11c" path="res://scenes/scene_1.tscn" id="8_scene1"]
 [ext_resource type="PackedScene" uid="uid://c5c2nq7wb1x2m" path="res://scenes/scene_2.tscn" id="9_scene2"]
 [ext_resource type="PackedScene" uid="uid://dw8x4k2np7q5v" path="res://scenes/dialogue_choices.tscn" id="10_choices"]
+[ext_resource type="FontFile" uid="uid://co118kh0fg1eg" path="res://assets/font/Unkempt-Bold.ttf" id="12_eb6dy"]
 
 [node name="Main" type="Node2D" unique_id=198296425]
 script = ExtResource("1_0wfyh")
@@ -63,8 +64,17 @@ offset_bottom = 592.0
 
 [node name="ProgressNotification" parent="HUD" unique_id=87901716 instance=ExtResource("7_o6xl0")]
 
+[node name="InstructionLabel" type="Label" parent="HUD" unique_id=1560533460]
+offset_left = 26.0
+offset_top = 13.0
+offset_right = 66.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_eb6dy")
+
 [connection signal="add_suspicion_requested" from="Scene3" to="." method="_on_scene_3_add_suspicion_requested"]
 [connection signal="game_over_reached" from="Scene3" to="." method="_on_scene_3_game_over_reached"]
 [connection signal="reflex_char_typed" from="Scene3" to="." method="_on_scene_3_reflex_char_typed"]
 [connection signal="reflex_failed" from="Scene3" to="." method="_on_scene_3_reflex_failed"]
+[connection signal="reflex_instruction_updated" from="Scene3" to="." method="_on_scene_3_reflex_instruction_updated"]
 [connection signal="reflex_succeeded" from="Scene3" to="." method="_on_scene_3_reflex_succeeded"]

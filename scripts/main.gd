@@ -9,6 +9,7 @@ extends Node2D
 @onready var scene2 = $Scene2
 @onready var scene3 = $Scene3
 @onready var dialogue_choices = $DialogueChoices
+@onready var instruction_label: Label = $HUD/InstructionLabel
 
 
 var current_dialogue := 0
@@ -40,6 +41,7 @@ func _ready():
 	clothing_scene.completed.connect(_on_clothing_completed)
 	dialogue_choices.choice_selected.connect(_on_choice_selected)
 	scene3.add_suspicion_requested.connect(func(amount:float): suspicion_meter.add_suspicion(amount))
+	scene3.reflex_instruction_updated.connect(_on_scene_3_reflex_instruction_updated)
 	start_stage(0)
 
 func start_stage(index: int) -> void:
@@ -101,6 +103,7 @@ func start_stage(index: int) -> void:
 	load_dialogue()
 
 func _unhandled_input(event: InputEvent) -> void:
+	
 	if is_game_over:
 		if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
 			get_tree().reload_current_scene()
@@ -400,6 +403,7 @@ func _on_scene_3_game_over_reached(ending_message: String) -> void:
 	player.set_prompt("")
 	progress_notification.updateText(ending_message)
 	progress_notification.show()
+	instruction_label.text = ""
 
 
 
@@ -423,3 +427,10 @@ func _on_scene_3_reflex_char_typed(new_index: int) -> void:
 	else:
 		current_letter_index = new_index
 		player.set_next_character(new_index)
+
+
+func _on_scene_3_reflex_instruction_updated(text: String) -> void:
+	if instruction_label == null:
+		return
+	instruction_label.text = text
+	instruction_label.visible = not text.is_empty()

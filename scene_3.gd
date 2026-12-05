@@ -3,6 +3,7 @@ extends Node2D
 signal reflex_succeeded
 signal reflex_failed
 signal reflex_char_typed(new_index: int)
+signal reflex_instruction_updated(text: String)
 signal add_suspicion_requested(amount: float)
 signal game_over_reached(ending_message: String)
 
@@ -97,11 +98,13 @@ func start_reflex_challenge()-> void:
 	_reflex_index = 0
 	_reflex_timer = duration
 	_reflex_active = true
-	set_phone_dialogue("Mom:\nWait... you never say bye like that!\n Type: %s" % prompt)
+	set_phone_dialogue("Wait... you never say bye like that!")
+	reflex_instruction_updated.emit("Hurry! Explain yourself! (%.1fs)" % duration)
 	reflex_char_typed.emit(0)
 
 func cancel_reflex()-> void:
 	_reflex_active = false
+	reflex_instruction_updated.emit("")
 	
 func is_reflex_active()-> bool:
 	return _reflex_active
@@ -112,12 +115,12 @@ func handle_reflex_key(ch: String)-> void:
 	if ch == _reflex_target.substr(_reflex_index, 1):
 		_reflex_index +=1
 		reflex_char_typed.emit(_reflex_index)
-		set_custom_reaction("Typing: %d/%d" % [_reflex_index, _reflex_target.length()], Color("#639765"))
 		if _reflex_index >= _reflex_target.length():
 			_reflex_active = false
+			reflex_instruction_updated.emit("")
 			reflex_succeeded.emit()
 	else:
-		set_custom_reaction("Wrong key! Hurry!", Color("#E53935"))
+		reflex_instruction_updated.emit("Wrong key! Hurry! (%.1fs)" %maxf(_reflex_timer, 0.0))
 			
 func trigger_secret_code_ending()-> void:
 	var cfg: Dictionary = _dialogue_data.scene3_endings["secret_code"]
@@ -148,9 +151,10 @@ func _update_reflex(delta: float)-> void:
 	if not _reflex_active:
 		return
 	_reflex_timer -= delta
-	set_custom_reaction("HURRY! %.1fs" % maxf(_reflex_timer, 0.0), Color("#E53935"))
+	reflex_instruction_updated.emit("HURRY! （%.1fs）" % maxf(_reflex_timer, 0.0))
 	if _reflex_timer<=0.0:
 		_reflex_active = false
+		reflex_instruction_updated.emit("")
 		reflex_failed.emit()
 		
 func _stop_ring_tween()-> void:

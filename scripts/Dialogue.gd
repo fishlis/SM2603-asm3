@@ -222,11 +222,11 @@ var conversations = {
 	],
 	"scene3":[
 		{
-				"npc": "[Phone Ringing... Caller ID: Mom]\nThe phone on the table is vibrating.",
+				"npc": "[Phone Ringing... Mom]\nThe phone on the table is vibrating.",
 				"player": "Hello, Mom?"
 		},
 		{
-			"npc": "Mom (On Phone):\n Sweetie! Did you finally finish\n unpacking at the new apartment?",
+			"npc": "Sweetie! Did you finally finish\n unpacking at the new apartment?",
 			"player":"",
 			"choices": [
 				{
@@ -244,7 +244,7 @@ var conversations = {
 			]
 		},
 		{
-			"npc": "Mom (On Phone): \n You sound a little different today.\n Are you feeling okay?",
+			"npc": "You sound a little different today.\n Are you feeling okay?",
 			"player":"",
 			"choices":[
 				{
@@ -262,7 +262,7 @@ var conversations = {
 			]
 		},
 		{
-			"npc": "Mom (On Phone):\nRemember what you promised me\n before you moved out?",
+			"npc": "Remember what you promised me\n before you moved out?",
 			"player":"",
 			"choices":[
 				{
@@ -280,7 +280,7 @@ var conversations = {
 			]
 		},
 		{
-			"npc": "Mom (On Phone):\n Good! Take care of yourself.\n Love you, talk soon!",
+			"npc": "Good! Take care of yourself.\n Love you, talk soon!",
 			"player": "",
 			"is_goodbye_choice": true,
 			"choices":[
@@ -312,7 +312,7 @@ var scene3_endings = {
 	"reflex_success": {
 		"phone_text": "Hmm...that goodbye still felt\n kinda weird. I'll look into this later...",
 		"reaction_text": "Lingering doubt...",
-		"ending_text": "ENDING: UNFINISHED DOUBT\n you slipped past for now, but Mom's lingering doubt remains.\nImitation can mimic words never genuine care.\n Press [R] to Try Again."
+		"ending_text": "ENDING: UNFINISHED DOUBT\nYou slipped past for now, but Mom's lingering doubt remains.\nImitation can mimic words never genuine care.\n Press [R] to Try Again."
 	},
 	"reflex_fail":{
 		"phone_text": "That is NOT how you talk to me\nYou don't know what family means...",
@@ -322,6 +322,6 @@ var scene3_endings = {
 	"secret_code":{
 		"phone_text": "Haha, alright Captain.\nSleep tight!",
 		"reaction_text": "Secret code matched!",
-		"ending_text":"ENDING: THE UNCOPYABLE BOND\nYou copied his face and voice, yet only a childhood code proved who he was. \nSome human bonds can never be replaced. \nPress [R] to Play Again."
+		"ending_text":"ENDING: THE UNCOPYABLE BOND\nYou copied his face and voice, yet only a childhood code proved who he was.\nSome human bonds can never be replaced.\nPress [R] to Play Again."
 	}
 }
