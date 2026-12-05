@@ -187,15 +187,34 @@ var conversations = {
 			"player": "",
 			"choices": [
 				{
-					"text": "I practised this laugh at home.",
+					"text": "I practise smiling. I count my teeth. I love dancing.",
 					"suspicion": 5.0
 				},
 				{
-					"text": "I once slept through a fire alarm.",
+					"text": "I just moved in. I came alone. I love dancing.",
 					"suspicion": 0.0
 				},
 				{
-					"text": "This is not my original face.",
+					"text": "I came from space. I stole this face. I love dancing.",
+					"suspicion": 10.0
+				}
+			]
+		},
+		{
+			"npc": "Neighbor3:
+				The dancing is the lie...?",
+			"player": "",
+			"choices": [
+				{
+					"text": "Bingo! You're good at this game.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "Yes, I have not mastered knees.",
+					"suspicion": 5.0
+				},
+				{
+					"text": "Correct. The rest was a confession.",
 					"suspicion": 10.0
 				}
 			]
