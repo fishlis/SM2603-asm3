@@ -3,29 +3,31 @@ extends Node2D
 #---------
 # The scene 2 level (scenes/scene_2.tscn).
 #
-# Holds the apartment background and the characters. When the conversation with
-# the neighbour is over, she walks off to the left and leaves the scene. A new
-# character (the guy) then walks in from the right, stops where the neighbour
-# was standing, and waits to talk to the player.
+# Holds the apartment background and the characters. Each one walks off to the
+# left when their conversation is over, and the next one walks in from the
+# right and takes their place:
+#   neighbour -> guy -> neighbour2
 #---------
 
 signal walk_away_finished
 signal guy_arrived
+signal neighbor3_arrived
 
 # How far to the left of the screen a character has to get before she is gone.
 const EXIT_X := -170.0
 # Pixels per second they walk.
 const WALK_SPEED := 230.0
 
-# The spot the neighbour was standing at, and where the guy stops.
+# The spot the characters stand at, and where each new one stops.
 const NEIGHBOR_X := 782.0
-# Where the guy walks in from, off the right edge of the screen.
-const GUY_START_X := 1250.0
-# Pixels per second the guy walks.
-const GUY_WALK_SPEED := 230.0
+# Where they walk in from, off the right edge of the screen.
+const START_X := 1250.0
+# Pixels per second they walk.
+const WALK_IN_SPEED := 230.0
 
 @onready var neighbor: AnimatedSprite2D = $Neighbor
 @onready var guy: AnimatedSprite2D = $Guy
+@onready var neighbor3: AnimatedSprite2D = $Neighbor3
 
 
 func _ready() -> void:
@@ -74,6 +76,24 @@ func reset_neighbor() -> void:
 # Guy
 #---------
 
+# Walks a character in from the right and stops them where the previous
+# character was standing, then switches them to the idle animation.
+func _walk_in_from_right(character: AnimatedSprite2D, walk_animation: String, idle_animation: String) -> void:
+	character.visible = true
+	character.position.x = START_X
+	character.play(walk_animation)
+
+	var distance: float = START_X - NEIGHBOR_X
+	var duration: float = maxf(distance / WALK_IN_SPEED, 0.1)
+
+	var tween := create_tween()
+	tween.tween_property(character, "position:x", NEIGHBOR_X, duration)
+	await tween.finished
+
+	# They have arrived: stop walking and idle in place.
+	character.play(idle_animation)
+
+
 # Walks the guy in from the right and stops him where the neighbour was
 # standing, then switches him to the idle animation.
 func guy_walk_in() -> void:
@@ -81,19 +101,7 @@ func guy_walk_in() -> void:
 		guy_arrived.emit()
 		return
 
-	guy.visible = true
-	guy.position.x = GUY_START_X
-	guy.play("guy_walk")
-
-	var distance: float = GUY_START_X - NEIGHBOR_X
-	var duration: float = maxf(distance / GUY_WALK_SPEED, 0.1)
-
-	var tween := create_tween()
-	tween.tween_property(guy, "position:x", NEIGHBOR_X, duration)
-	await tween.finished
-
-	# He has arrived: stop walking and idle in place.
-	guy.play("guy_idle")
+	await _walk_in_from_right(guy, "guy_walk", "guy_idle")
 	guy_arrived.emit()
 
 
@@ -111,16 +119,41 @@ func guy_walk_away() -> void:
 func reset_guy() -> void:
 	if guy == null:
 		return
-	guy.position.x = GUY_START_X
+	guy.position.x = START_X
 	guy.visible = false
 	guy.play("guy_idle")
+
+
+#---------
+# Third Character (the second neighbour)
+#---------
+
+# Walks the second neighbour in from the right and stops her where the guy was
+# standing, then switches her to the idle animation.
+func neighbor3_walk_in() -> void:
+	if neighbor3 == null:
+		neighbor3_arrived.emit()
+		return
+
+	await _walk_in_from_right(neighbor3, "neighbor_walk", "neighbor_idle")
+	neighbor3_arrived.emit()
+
+
+# Puts the second neighbour back off-screen, ready for the scene again.
+func reset_neighbor3() -> void:
+	if neighbor3 == null:
+		return
+	neighbor3.position.x = START_X
+	neighbor3.visible = false
+	neighbor3.play("neighbor_idle")
 
 
 #---------
 # Scene Reset
 #---------
 
-# Puts both characters back at their starting positions.
+# Puts every character back at their starting position.
 func reset_characters() -> void:
 	reset_neighbor()
 	reset_guy()
+	reset_neighbor3()

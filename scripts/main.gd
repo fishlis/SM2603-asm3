@@ -167,6 +167,9 @@ func advance_dialogue():
 		if current_conversation_key == "neighbor2":
 			_guy_says_goodbye()
 			return
+		if current_conversation_key == "neighbor3":
+			_end_scene2()
+			return
 		if current_stage_index +1< stage_order.size():
 			start_stage(current_stage_index+1)
 		else:
@@ -209,6 +212,18 @@ func _guy_says_goodbye() -> void:
 	await scene2.guy_walk_away()
 	is_guy_leaving = false
 
+	# The second neighbour walks in from the right and takes the guy's place.
+	await scene2.neighbor3_walk_in()
+
+	# The conversation now continues with her (see the "neighbor3"
+	# conversation in Dialogue.gd).
+	current_conversation_key = "neighbor3"
+	current_conversation = dialogue_data.conversations["neighbor3"]
+	current_dialogue = 0
+	load_dialogue()
+
+# The last conversation in scene 2 is over, so the scene ends.
+func _end_scene2() -> void:
 	if current_stage_index + 1 < stage_order.size():
 		start_stage(current_stage_index + 1)
 	else:

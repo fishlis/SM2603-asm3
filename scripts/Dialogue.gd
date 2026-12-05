@@ -174,6 +174,33 @@ var conversations = {
 			]
 		},
 	],
+	#---------
+	# The third conversation in scene 2. The guy has walked off and the second
+	# neighbour has taken his place, so edit this to write the dialogue
+	# between her and the player.
+	#---------
+	"neighbor3": [
+		{
+			"npc": "Neighbor:
+				Sorry if I startled you, I knocked on the wrong door.
+				You haven't seen my cat, have you?",
+			"player": "",
+			"choices": [
+				{
+					"text": "Sorry, no cat here.",
+					"suspicion": 0.0
+				},
+				{
+					"text": "What does it look like?",
+					"suspicion": 0.0
+				},
+				{
+					"text": "Cats are not my concern.",
+					"suspicion": 5.0
+				}
+			]
+		}
+	],
 	"scene3":[
 		{
 			"npc": "Barista:

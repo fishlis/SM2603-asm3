@@ -827,6 +827,15 @@ animation = &"guy_idle"
 autoplay = ""
 visible = false
 
+[node name="Neighbor3" type="AnimatedSprite2D" parent="."]
+position = Vector2(1250, 425)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+sprite_frames = SubResource("SpriteFrames_neighbor")
+animation = &"neighbor_idle"
+autoplay = ""
+visible = false
+
 [node name="Light" type="Sprite2D" parent="." unique_id=240522661]
 position = Vector2(578.1869, 53)
 scale = Vector2(0.82828283, 0.82828283)
