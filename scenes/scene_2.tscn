@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dp3yoqn7ftqyg" path="res://assets/sprites/neighbor_idle.png" id="9_nidle"]
 [ext_resource type="Texture2D" uid="uid://c13f1lc35oiek" path="res://assets/sprites/neighbor_walk.png" id="10_nwalk"]
 [ext_resource type="Texture2D" uid="uid://dx6frrwa346bk" path="res://assets/background_assets/light.png" id="11_a3h35"]
+[ext_resource type="Script" path="res://scripts/scene_2.gd" id="12_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nbidle_00"]
 atlas = ExtResource("9_nidle")
@@ -358,10 +359,11 @@ animations = [{
 }],
 "loop": 1,
 "name": &"neighbor_walk",
-"speed": 12.0
+"speed": 18.0
 }]
 
 [node name="Scene2" type="Node2D" unique_id=1395828915]
+script = ExtResource("12_script")
 
 [node name="Background" type="Node2D" parent="." unique_id=1287211551]
 

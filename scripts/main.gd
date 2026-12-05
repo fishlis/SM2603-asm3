@@ -27,6 +27,7 @@ var current_stage_index =0
 var is_game_over = false
 var is_clothing_scene = false
 var is_choice_scene = false
+var is_neighbor_leaving = false
 
 func _ready():
 	suspicion_meter.suspicion_reached_max.connect(_on_suspicion_max)
@@ -41,6 +42,7 @@ func start_stage(index: int) -> void:
 	clothing_scene.visible = false
 	clothing_scene.hide_selection()
 	scene2.visible = false
+	is_neighbor_leaving = false
 	is_choice_scene = false
 	dialogue_choices.visible = false
 	dialogue_choices.hide_choices()
@@ -66,7 +68,7 @@ func start_stage(index: int) -> void:
 			# its own background and its own neighbour.
 			$Background.visible = false
 			scene2.visible = true
-			scene2.get_node("Neighbor").play("neighbor_idle")
+			scene2.reset_neighbor()
 			npc.hide()
 			# The disguise from scene 1 carries over.
 			player.play_alien_human_idle()
@@ -153,6 +155,11 @@ func advance_dialogue():
 			on_intro_finished()
 			intro_event = true
 			return
+		# In scene 2 the neighbour says goodbye and walks off to the left
+		# before the scene changes.
+		if stage_order[current_stage_index] == "scene2":
+			_neighbor_walk_away()
+			return
 		if current_stage_index +1< stage_order.size():
 			start_stage(current_stage_index+1)
 		else:
@@ -162,6 +169,23 @@ func advance_dialogue():
 			player.get_node("RichTextLabel").text = "Press R to play again"
 			return
 	load_dialogue()
+
+# The neighbour walks off to the left and leaves the scene. The stage change
+# happens once she is gone.
+func _neighbor_walk_away() -> void:
+	if is_neighbor_leaving:
+		return
+	is_neighbor_leaving = true
+	suspicion_meter.stop_countdown()
+	npc_label.text = ""
+	await scene2.walk_away()
+	is_neighbor_leaving = false
+	if current_stage_index + 1 < stage_order.size():
+		start_stage(current_stage_index + 1)
+	else:
+		is_game_over = true
+		npc_label.text = "Mission Complete! You blended in!"
+		player.get_node("RichTextLabel").text = "Press R to play again"
 
 func _on_suspicion_max():
 	is_game_over = true
