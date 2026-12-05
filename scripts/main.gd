@@ -28,6 +28,7 @@ var is_game_over = false
 var is_clothing_scene = false
 var is_choice_scene = false
 var is_neighbor_leaving = false
+var is_guy_leaving = false
 var current_conversation_key := ""
 
 func _ready():
@@ -44,6 +45,7 @@ func start_stage(index: int) -> void:
 	clothing_scene.hide_selection()
 	scene2.visible = false
 	is_neighbor_leaving = false
+	is_guy_leaving = false
 	is_choice_scene = false
 	dialogue_choices.visible = false
 	dialogue_choices.hide_choices()
@@ -196,8 +198,17 @@ func _neighbor_walk_away() -> void:
 	current_dialogue = 0
 	load_dialogue()
 
-# The guy has said goodbye, so the scene is over.
+# The guy has said goodbye, so he walks off to the left and leaves the scene.
+# The stage change happens once he is gone.
 func _guy_says_goodbye() -> void:
+	if is_guy_leaving:
+		return
+	is_guy_leaving = true
+	suspicion_meter.stop_countdown()
+	npc_label.text = ""
+	await scene2.guy_walk_away()
+	is_guy_leaving = false
+
 	if current_stage_index + 1 < stage_order.size():
 		start_stage(current_stage_index + 1)
 	else:

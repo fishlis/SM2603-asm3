@@ -12,9 +12,9 @@ extends Node2D
 signal walk_away_finished
 signal guy_arrived
 
-# How far to the left of the screen the neighbour has to get before she is gone.
+# How far to the left of the screen a character has to get before she is gone.
 const EXIT_X := -170.0
-# Pixels per second she walks.
+# Pixels per second they walk.
 const WALK_SPEED := 230.0
 
 # The spot the neighbour was standing at, and where the guy stops.
@@ -43,18 +43,22 @@ func walk_away() -> void:
 		walk_away_finished.emit()
 		return
 
-	neighbor.show()
-	neighbor.play("neighbor_walk")
+	await _walk_off_left(neighbor, "neighbor_walk")
+	neighbor.visible = false
+	walk_away_finished.emit()
 
-	var distance: float = neighbor.position.x - EXIT_X
+
+# Walks a character to the left until it has left the screen.
+func _walk_off_left(character: AnimatedSprite2D, animation: String) -> void:
+	character.show()
+	character.play(animation)
+
+	var distance: float = character.position.x - EXIT_X
 	var duration: float = maxf(distance / WALK_SPEED, 0.1)
 
 	var tween := create_tween()
-	tween.tween_property(neighbor, "position:x", EXIT_X, duration)
+	tween.tween_property(character, "position:x", EXIT_X, duration)
 	await tween.finished
-
-	neighbor.visible = false
-	walk_away_finished.emit()
 
 
 # Puts the neighbour back at her starting spot, ready for the scene again.
@@ -91,6 +95,16 @@ func guy_walk_in() -> void:
 	# He has arrived: stop walking and idle in place.
 	guy.play("guy_idle")
 	guy_arrived.emit()
+
+
+# Plays the walk animation and moves the guy to the left until he has left
+# the scene.
+func guy_walk_away() -> void:
+	if guy == null:
+		return
+
+	await _walk_off_left(guy, "guy_walk")
+	guy.visible = false
 
 
 # Puts the guy back off-screen, ready for the scene to start again.
