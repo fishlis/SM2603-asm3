@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://6bm4fn8bnie7" path="res://assets/background_assets/painting.png" id="6_painting"]
 [ext_resource type="Texture2D" uid="uid://j6u5r7kcy8oc" path="res://assets/background_assets/shelf_vertical.png" id="7_shelf"]
 [ext_resource type="Texture2D" uid="uid://cwmho3tdwcas8" path="res://assets/background_assets/chair.png" id="8_nb8vq"]
-[ext_resource type="Texture2D" uid="uid://ke3jaoi33ls6" path="res://assets/background_assets/hints.png" id="8_nbtma"]
 [ext_resource type="Texture2D" uid="uid://byejv6m8nkbk3" path="res://assets/background_assets/plant_2.png" id="8_plant"]
 [ext_resource type="Texture2D" uid="uid://dp3yoqn7ftqyg" path="res://assets/sprites/neighbor_idle.png" id="9_nidle"]
 [ext_resource type="Texture2D" uid="uid://c13f1lc35oiek" path="res://assets/sprites/neighbor_walk.png" id="10_nwalk"]
@@ -754,11 +753,6 @@ position = Vector2(418.00006, 393.00003)
 scale = Vector2(0.6785716, 0.67857146)
 texture = ExtResource("7_shelf")
 offset = Vector2(-41.481483, -168.51852)
-
-[node name="Hints" type="Sprite2D" parent="Background/ShelfVertical" unique_id=2019247528]
-position = Vector2(-36.105347, -368.42108)
-scale = Vector2(0.060998313, 0.06541849)
-texture = ExtResource("8_nbtma")
 
 [node name="Plant2" type="Sprite2D" parent="Background" unique_id=145247144]
 position = Vector2(1034, 380)
