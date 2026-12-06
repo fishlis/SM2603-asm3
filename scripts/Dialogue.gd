@@ -222,7 +222,6 @@ var conversations = {
 	],
 	"scene3":[
 		{
-				"npc": "[Phone Ringing... Mom]\nThe phone on the table is vibrating.",
 				"player": "Hello, Mom?"
 		},
 		{
@@ -244,7 +243,7 @@ var conversations = {
 			]
 		},
 		{
-			"npc": "You sound a little different today.\n Are you feeling okay?",
+			"npc": "You sound a little different today.\nAre you feeling okay?",
 			"player":"",
 			"choices":[
 				{

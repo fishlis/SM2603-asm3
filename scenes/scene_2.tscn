@@ -7,11 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://6bm4fn8bnie7" path="res://assets/background_assets/painting.png" id="6_painting"]
 [ext_resource type="Texture2D" uid="uid://j6u5r7kcy8oc" path="res://assets/background_assets/shelf_vertical.png" id="7_shelf"]
 [ext_resource type="Texture2D" uid="uid://cwmho3tdwcas8" path="res://assets/background_assets/chair.png" id="8_nb8vq"]
+[ext_resource type="Texture2D" uid="uid://ke3jaoi33ls6" path="res://assets/background_assets/hints.png" id="8_nbtma"]
 [ext_resource type="Texture2D" uid="uid://byejv6m8nkbk3" path="res://assets/background_assets/plant_2.png" id="8_plant"]
 [ext_resource type="Texture2D" uid="uid://dp3yoqn7ftqyg" path="res://assets/sprites/neighbor_idle.png" id="9_nidle"]
 [ext_resource type="Texture2D" uid="uid://c13f1lc35oiek" path="res://assets/sprites/neighbor_walk.png" id="10_nwalk"]
 [ext_resource type="Texture2D" uid="uid://dx6frrwa346bk" path="res://assets/background_assets/light.png" id="11_a3h35"]
-[ext_resource type="Script" path="res://scripts/scene_2.gd" id="12_script"]
+[ext_resource type="Script" uid="uid://ca6s6550jb1kh" path="res://scripts/scene_2.gd" id="12_script"]
 [ext_resource type="Texture2D" uid="uid://cruhn3vrsefuk" path="res://assets/sprites/guy_idle.png" id="13_gi"]
 [ext_resource type="Texture2D" uid="uid://c020k80dlgkbk" path="res://assets/sprites/guy_walk.png" id="14_gw"]
 
@@ -561,96 +562,73 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_00")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_01")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_02")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_03")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_04")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_05")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_06")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_07")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_08")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_09")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_10")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_11")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_12")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_13")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_14")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_15")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_16")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_17")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_18")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_19")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_20")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_21")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_22")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gi_23")
 }],
@@ -661,96 +639,73 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_00")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_01")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_02")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_03")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_04")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_05")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_06")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_07")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_08")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_09")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_10")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_11")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_12")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_13")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_14")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_15")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_16")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_17")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_18")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_19")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_20")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_21")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_22")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw_23")
 }],
@@ -800,6 +755,11 @@ scale = Vector2(0.6785716, 0.67857146)
 texture = ExtResource("7_shelf")
 offset = Vector2(-41.481483, -168.51852)
 
+[node name="Hints" type="Sprite2D" parent="Background/ShelfVertical" unique_id=2019247528]
+position = Vector2(-36.105347, -368.42108)
+scale = Vector2(0.060998313, 0.06541849)
+texture = ExtResource("8_nbtma")
+
 [node name="Plant2" type="Sprite2D" parent="Background" unique_id=145247144]
 position = Vector2(1034, 380)
 scale = Vector2(0.58821326, 0.5882131)
@@ -818,23 +778,21 @@ sprite_frames = SubResource("SpriteFrames_neighbor")
 animation = &"neighbor_idle"
 autoplay = "neighbor_idle"
 
-[node name="Guy" type="AnimatedSprite2D" parent="."]
+[node name="Guy" type="AnimatedSprite2D" parent="." unique_id=262163495]
+visible = false
 position = Vector2(1250, 425)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 sprite_frames = SubResource("SpriteFrames_guy")
 animation = &"guy_idle"
-autoplay = ""
-visible = false
 
-[node name="Neighbor3" type="AnimatedSprite2D" parent="."]
+[node name="Neighbor3" type="AnimatedSprite2D" parent="." unique_id=1625040692]
+visible = false
 position = Vector2(1250, 425)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 sprite_frames = SubResource("SpriteFrames_neighbor")
 animation = &"neighbor_idle"
-autoplay = ""
-visible = false
 
 [node name="Light" type="Sprite2D" parent="." unique_id=240522661]
 position = Vector2(578.1869, 53)

@@ -51,6 +51,7 @@ func start_ringing()-> void:
 	is_in_call = false
 	call_seconds = 0.0
 	call_status_label.text = "Incoming Call..."
+	reflex_instruction_updated.emit("[Phone Ringing... Mom]\nThe phone on the table is vibrating.")
 	_stop_ring_tween()
 	phone_frame.pivot_offset = phone_frame.size *.5
 	
@@ -65,6 +66,7 @@ func answer_call()-> void:
 	is_in_call = true
 	call_seconds = 0.0
 	call_status_label.text = "In Call 00:00"
+	reflex_instruction_updated.emit("")
 	reaction_label.text = "Connected"
 	reaction_label.modulate = Color("#639765")
 

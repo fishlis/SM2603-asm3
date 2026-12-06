@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://byejv6m8nkbk3" path="res://assets/background_assets/plant_2.png" id="6_e8087"]
 [ext_resource type="Texture2D" uid="uid://j6u5r7kcy8oc" path="res://assets/background_assets/shelf_vertical.png" id="8_8u6ia"]
 [ext_resource type="Texture2D" uid="uid://bccvnrwrws0aq" path="res://assets/background_assets/cabinet_small.png" id="9_6i7po"]
+[ext_resource type="Texture2D" uid="uid://ke3jaoi33ls6" path="res://assets/background_assets/hints.png" id="9_td6w2"]
 [ext_resource type="Texture2D" uid="uid://by6dkcjbo5hrb" path="res://assets/background_assets/OpenDoor.png" id="10_8u6ia"]
 [ext_resource type="Texture2D" uid="uid://6bm4fn8bnie7" path="res://assets/background_assets/painting.png" id="12_e8087"]
 
@@ -59,6 +60,11 @@ scale = Vector2(0.6785716, 0.67857146)
 texture = ExtResource("8_8u6ia")
 offset = Vector2(-41.481483, -168.51852)
 
+[node name="Hints" type="Sprite2D" parent="ApartmentSc1" unique_id=898195891]
+position = Vector2(80.54688, 153.54689)
+scale = Vector2(0.04144797, 0.04144797)
+texture = ExtResource("9_td6w2")
+
 [node name="ApartmentSc2" type="Node2D" parent="." unique_id=673335303]
 visible = false
 
@@ -100,3 +106,8 @@ offset = Vector2(-41.481483, -168.51852)
 position = Vector2(1034, 380)
 scale = Vector2(0.58821326, 0.5882131)
 texture = ExtResource("6_e8087")
+
+[node name="Hints" type="Sprite2D" parent="ApartmentSc2" unique_id=617892363]
+position = Vector2(842.00006, 136)
+scale = Vector2(0.041862525, 0.04653862)
+texture = ExtResource("9_td6w2")
