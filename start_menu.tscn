@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bjkne3o8ctukh"]
+
+[ext_resource type="FontFile" uid="uid://co118kh0fg1eg" path="res://assets/font/Unkempt-Bold.ttf" id="1_ia0g5"]
+[ext_resource type="Script" uid="uid://bqnvxx1jgdjpd" path="res://start_menu.gd" id="1_vpdu5"]
+[ext_resource type="Texture2D" uid="uid://bf82e1mtmcpnc" path="res://assets/UI/Panel1.png" id="2_vpdu5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ia0g5"]
+
+[node name="StartMenu" type="CanvasLayer" unique_id=478946694]
+script = ExtResource("1_vpdu5")
+
+[node name="Label" type="Label" parent="." unique_id=451665010]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -261.0
+offset_top = 210.0
+offset_right = 261.0
+offset_bottom = 271.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ia0g5")
+theme_override_font_sizes/font_size = 50
+text = "Definitely Not An Alien"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Label" unique_id=1952617486]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -35.874977
+offset_top = -20.0
+offset_right = 276.23206
+offset_bottom = 83.285706
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_vpdu5")
+region_rect = Rect2(0, 0, 143, 155)
+patch_margin_left = 19
+patch_margin_top = 20
+patch_margin_right = 18
+patch_margin_bottom = 32
+
+[node name="StartBtn" type="Button" parent="." unique_id=1303358202]
+offset_left = 335.0
+offset_top = 328.0
+offset_right = 484.0
+offset_bottom = 406.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ia0g5")
+
+[node name="Start" type="Label" parent="StartBtn" unique_id=93454034]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.5
+offset_top = 5.0
+offset_right = 51.5
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ia0g5")
+theme_override_font_sizes/font_size = 40
+text = "Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NinePatchRect" type="NinePatchRect" parent="StartBtn/Start" unique_id=177122422]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.000008
+offset_top = -7.0000124
+offset_right = 91.99997
+offset_bottom = 50.571457
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_vpdu5")
+region_rect = Rect2(0, 0, 143, 155)
+patch_margin_left = 19
+patch_margin_top = 20
+patch_margin_right = 18
+patch_margin_bottom = 32
+
+[node name="How To Play" type="Button" parent="." unique_id=1743882963]
+offset_left = 538.0
+offset_top = 328.0
+offset_right = 808.0
+offset_bottom = 406.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ia0g5")
+
+[node name="Label3" type="Label" parent="How To Play" unique_id=1875766922]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -133.0
+offset_top = 7.0
+offset_right = 138.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ia0g5")
+theme_override_font_sizes/font_size = 40
+text = "How to Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NinePatchRect" type="NinePatchRect" parent="How To Play/Label3" unique_id=1319684574]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0000134
+offset_top = -7.0000124
+offset_right = 114.57144
+offset_bottom = 50.571457
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_vpdu5")
+region_rect = Rect2(0, 0, 143, 155)
+patch_margin_left = 19
+patch_margin_top = 20
+patch_margin_right = 18
+patch_margin_bottom = 32
+
+[connection signal="pressed" from="StartBtn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="How To Play" to="." method="_on_how_to_play_pressed"]

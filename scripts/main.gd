@@ -38,6 +38,16 @@ var is_neighbor3_leaving = false
 var current_conversation_key := ""
 
 func _ready():
+	$HUD.hide()
+	$Player.hide()
+	$NPC.hide()
+	
+
+func _on_start_menu_start_pressed() -> void:
+	$StartMenu.hide()
+	$HUD.show()
+	$Player.show()
+	$NPC.show()
 	suspicion_meter.suspicion_reached_max.connect(_on_suspicion_max)
 	clothing_scene.bad_item_typed.connect(_on_bad_item_typed)
 	clothing_scene.completed.connect(_on_clothing_completed)
@@ -46,6 +56,8 @@ func _ready():
 	scene3.reflex_instruction_updated.connect(_on_scene_3_reflex_instruction_updated)
 	_player_home_x = player.position.x
 	start_stage(0)
+
+
 
 func start_stage(index: int) -> void:
 	current_stage_index = index
