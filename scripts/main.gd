@@ -171,11 +171,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func load_dialogue():
 	var entry = current_conversation[current_dialogue]
 	if current_conversation_key =="scene3":
-		scene3.set_phone_dialogue(entry["npc"])
+		scene3.set_phone_dialogue(String(entry.get("npc", "")))
 		npc_label.text = ""
 	else:
-		npc_label.text = entry["npc"]
-	player.set_prompt(entry["player"])
+		npc_label.text = String(entry.get("npc", ""))
+	player.set_prompt(String(entry.get("player", "")))
 	current_letter_index = 0
 
 	# A dialogue entry can open the clothing selection instead of a typing

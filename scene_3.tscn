@@ -19,17 +19,17 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5764706)
 
 [node name="PhoneFrame" type="Panel" parent="." unique_id=1018567103]
-offset_left = 785.0
+offset_left = 651.0
 offset_top = 25.0
 offset_right = 1125.0
-offset_bottom = 565.0
+offset_bottom = 591.0
 
 [node name="Screen" type="Panel" parent="PhoneFrame" unique_id=212162826]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 20.0
-offset_right = 324.0
-offset_bottom = 520.0
+offset_right = 455.0
+offset_bottom = 544.0
 
 [node name="CallerName" type="Label" parent="PhoneFrame/Screen" unique_id=1642334316]
 layout_mode = 1
@@ -74,6 +74,7 @@ offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_ju56o")
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 
 [node name="PhoneDialogue" type="Label" parent="PhoneFrame/Screen" unique_id=1190094875]
@@ -89,7 +90,9 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_adabd")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
